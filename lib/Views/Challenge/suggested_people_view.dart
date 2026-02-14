@@ -14,6 +14,7 @@ import 'package:fantasy_app/Utils/localization_language.dart';
 import 'package:fantasy_app/Views/Challenge/challenge_request_bottom_sheet.dart';
 import 'package:fantasy_app/all_repo/challenge_chat_repo.dart';
 import 'package:fantasy_app/bloc_files/challenge_chat/challenge_chat_cubit.dart';
+
 //ignore: must_be_immutable
 class SuggestedPeopleView extends StatelessWidget {
   SuggestedPeopleView({super.key});
@@ -57,7 +58,9 @@ class SuggestedPeopleView extends StatelessWidget {
             return Scaffold(
               appBar: PreferredSize(
                   preferredSize: const Size.fromHeight(55),
-                  child: GradientAppBar(title: LocalizationService().getString('suggestedPeople', StringConstant.suggestedPeople))),
+                  child: GradientAppBar(
+                      title: LocalizationService().getString(
+                          'suggestedPeople', StringConstant.suggestedPeople))),
               body: Container(
                 child: (state is ChallengeChatLoadingState)
                     ? CustomLoaderSkeleton(
@@ -121,48 +124,44 @@ class SuggestedPeopleView extends StatelessWidget {
                           ),
                         ),
                         listLength: 10)
-                    : SingleChildScrollView(
-                        child: Column(
-                          children: List.generate(
-                              challengeSuggestUserModel?.data?.length ?? 0,
-                              (index) {
-                            return CustomChallengeSuggestPeopleCard(
-                                profileImageUrl: challengeSuggestUserModel
-                                        ?.data?[index].profilePhoto ??
-                                    ImagePathConstant.networkImage2,
-                                skillScore: challengeSuggestUserModel
-                                        ?.data?[index].skillScore ??
-                                    '',
-                                messageOnTap: () {
-                                  sendMessage(
-                                      context,
-                                      challengeSuggestUserModel
-                                              ?.data?[index].profilePhoto ??
-                                          ImagePathConstant.networkImage2,
-                                      challengeSuggestUserModel
-                                              ?.data?[index].username ??
-                                          '',
-                                      challengeSuggestUserModel
-                                              ?.data?[index].skillScore ??
-                                          '--',
-                                      challengeSuggestUserModel
-                                              ?.data?[index].sId ??
-                                          '');
-                                },
-                                onTap: () {
-                                  callNextScreen(
-                                      context, AppRoute.winnerProfile,
-                                      argument: {
-                                        'userId': challengeSuggestUserModel
-                                            ?.data?[index].sId,
-                                        'sportList': StringConstant.sportIds
-                                      });
-                                },
-                                userName: challengeSuggestUserModel
-                                        ?.data?[index].username ??
-                                    '');
-                          }),
-                        ),
+                    : ListView.builder(
+                        itemCount: challengeSuggestUserModel?.data?.length ?? 0,
+                        itemBuilder: (context, index) {
+                          return CustomChallengeSuggestPeopleCard(
+                              profileImageUrl: challengeSuggestUserModel
+                                      ?.data?[index].profilePhoto ??
+                                  ImagePathConstant.networkImage2,
+                              skillScore: challengeSuggestUserModel
+                                      ?.data?[index].skillScore ??
+                                  '',
+                              messageOnTap: () {
+                                sendMessage(
+                                    context,
+                                    challengeSuggestUserModel
+                                            ?.data?[index].profilePhoto ??
+                                        ImagePathConstant.networkImage2,
+                                    challengeSuggestUserModel
+                                            ?.data?[index].username ??
+                                        '',
+                                    challengeSuggestUserModel
+                                            ?.data?[index].skillScore ??
+                                        '--',
+                                    challengeSuggestUserModel
+                                            ?.data?[index].sId ??
+                                        '');
+                              },
+                              onTap: () {
+                                callNextScreen(context, AppRoute.winnerProfile,
+                                    argument: {
+                                      'userId': challengeSuggestUserModel
+                                          ?.data?[index].sId,
+                                      'sportList': StringConstant.sportIds
+                                    });
+                              },
+                              userName: challengeSuggestUserModel
+                                      ?.data?[index].username ??
+                                  '');
+                        },
                       ),
               ),
             );

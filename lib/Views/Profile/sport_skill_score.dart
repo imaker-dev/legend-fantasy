@@ -16,19 +16,25 @@ import 'package:fantasy_app/Utils/localization_language.dart';
 import 'package:fantasy_app/all_repo/drawer_repo.dart';
 import 'package:fantasy_app/bloc_files/drawer_cubit/drawer_cubit.dart';
 import 'package:fantasy_app/main.dart';
+
 //ignore: must_be_immutable
 class SportSkillScore extends StatelessWidget {
   final int sportId;
   final String sportName;
   final String imageLink;
 
-  SportSkillScore({super.key, required this.sportId, required this.sportName, required this.imageLink});
+  SportSkillScore(
+      {super.key,
+      required this.sportId,
+      required this.sportName,
+      required this.imageLink});
   DrawerRepo drawerRepo = DrawerRepo();
   UserStatsModel? userStatsModel;
-  String skillScore='000';
+  String skillScore = '000';
   @override
   Widget build(BuildContext context) {
-    return Scaffold(backgroundColor: black,
+    return Scaffold(
+      backgroundColor: black,
       body: SafeArea(
         child: BlocProvider(
           create: (context) => DrawerCubit(drawerRepo),
@@ -40,9 +46,12 @@ class SportSkillScore extends StatelessWidget {
               }
               if (state is DrawerUserStatsLoaded) {
                 //getting data from api success state
-                SportData sp=state.userStatsModel.data?.perSports?.firstWhere((sport)=>sport.sportsType==(sportId+1).toString())??SportData();
-                skillScore=sp.skillScore??'000';
-                userStatsModel=state.userStatsModel;
+                SportData sp = state.userStatsModel.data?.perSports?.firstWhere(
+                        (sport) =>
+                            sport.sportsType == (sportId + 1).toString()) ??
+                    SportData();
+                skillScore = sp.skillScore ?? '000';
+                userStatsModel = state.userStatsModel;
               }
               if (state is DrawerError) {
                 //throws error message
@@ -71,8 +80,8 @@ class SportSkillScore extends StatelessWidget {
                         ),
                         child: Container(
                           padding: const EdgeInsets.fromLTRB(16, 15, 16, 15),
-                          decoration:
-                              BoxDecoration(color: transparent.withOpacity(0.53)),
+                          decoration: BoxDecoration(
+                              color: transparent.withOpacity(0.53)),
                           child: Row(
                             children: [
                               GestureDetector(
@@ -84,14 +93,17 @@ class SportSkillScore extends StatelessWidget {
                                   backgroundColor: transparent,
                                   child: SvgPicture.asset(
                                     ImagePathConstant.backArrow,
-                                    colorFilter: const ColorFilter.mode(white, BlendMode.srcIn),
+                                    colorFilter: const ColorFilter.mode(
+                                        white, BlendMode.srcIn),
                                   ),
                                 ),
                               ),
                               Container(
                                 padding: const EdgeInsets.only(left: 16),
-                                child: Text(sportName.toUpperCase(),
-                                  style: TextThemeFile.white18BoldKunnari(context),
+                                child: Text(
+                                  sportName.toUpperCase(),
+                                  style:
+                                      TextThemeFile.white18BoldKunnari(context),
                                 ),
                               )
                             ],
@@ -107,7 +119,8 @@ class SportSkillScore extends StatelessWidget {
                                 skillScoreGradient2.withOpacity(0.37)
                               ]),
                               image: const DecorationImage(
-                                image: AssetImage(ImagePathConstant.skillScoreBg),
+                                image:
+                                    AssetImage(ImagePathConstant.skillScoreBg),
                                 filterQuality: FilterQuality.low,
                                 fit: BoxFit.contain,
                               )),
@@ -118,9 +131,12 @@ class SportSkillScore extends StatelessWidget {
                               Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Container(alignment: Alignment.center,
-                                    margin: const EdgeInsets.fromLTRB(17, 21, 17, 1),
-                                    padding: const EdgeInsets.fromLTRB(17, 3, 17, 3),
+                                  Container(
+                                    alignment: Alignment.center,
+                                    margin: const EdgeInsets.fromLTRB(
+                                        17, 21, 17, 1),
+                                    padding:
+                                        const EdgeInsets.fromLTRB(17, 3, 17, 3),
                                     decoration: BoxDecoration(
                                         color: blackBg,
                                         borderRadius: BorderRadius.circular(10),
@@ -129,68 +145,90 @@ class SportSkillScore extends StatelessWidget {
                                           skillScoreGradient2,
                                           skillScoreGradient1
                                         ]))),
-                                    child: Row(mainAxisSize: MainAxisSize.min,
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
                                       children: [
                                         //match PlayedCount
                                         Container(
-                                          padding: const EdgeInsets.only(right: 16),
-                                          child: CustomGradientText(skillScore.substring(0,1),
-                                              style: TextThemeFile.bold40Kunnari(context),
+                                          padding:
+                                              const EdgeInsets.only(right: 16),
+                                          child: CustomGradientText(
+                                              skillScore.substring(0, 1),
+                                              style:
+                                                  TextThemeFile.bold40Kunnari(
+                                                      context),
                                               gradient: LinearGradient(
                                                   begin: Alignment.topLeft,
                                                   end: Alignment.bottomRight,
                                                   colors: [
-                                                    playerSkillGradient1.withOpacity(0.43),
+                                                    playerSkillGradient1
+                                                        .withOpacity(0.43),
                                                     playerSkillGradient2
                                                   ])),
                                         ),
                                         Container(
-                                          width: 2, height: 30,
+                                          width: 2,
+                                          height: 30,
                                           alignment: Alignment.center,
                                           decoration: BoxDecoration(
                                               gradient: LinearGradient(
                                                   begin: Alignment.topLeft,
                                                   end: Alignment.bottomRight,
                                                   colors: [
-                                                dividerGradient1.withOpacity(0.1),
+                                                dividerGradient1
+                                                    .withOpacity(0.1),
                                                 dividerGradient2,
-                                                dividerGradient3.withOpacity(0.1)
+                                                dividerGradient3
+                                                    .withOpacity(0.1)
                                               ])),
                                         ),
                                         Container(
-                                          padding: const EdgeInsets.only(right: 16, left: 16),
-                                          child: CustomGradientText(skillScore.substring(1,2),
-                                              style: TextThemeFile.bold40Kunnari(context),
+                                          padding: const EdgeInsets.only(
+                                              right: 16, left: 16),
+                                          child: CustomGradientText(
+                                              skillScore.substring(1, 2),
+                                              style:
+                                                  TextThemeFile.bold40Kunnari(
+                                                      context),
                                               gradient: LinearGradient(
                                                   begin: Alignment.topLeft,
                                                   end: Alignment.bottomRight,
                                                   colors: [
-                                                    playerSkillGradient1.withOpacity(0.43),
+                                                    playerSkillGradient1
+                                                        .withOpacity(0.43),
                                                     playerSkillGradient2
                                                   ])),
                                         ),
                                         Container(
-                                          width: 2, height: 30,
+                                          width: 2,
+                                          height: 30,
                                           alignment: Alignment.center,
                                           decoration: BoxDecoration(
                                               gradient: LinearGradient(
                                                   begin: Alignment.topLeft,
                                                   end: Alignment.bottomRight,
                                                   colors: [
-                                                dividerGradient1.withOpacity(0.1),
+                                                dividerGradient1
+                                                    .withOpacity(0.1),
                                                 dividerGradient2,
-                                                dividerGradient3.withOpacity(0.1)
+                                                dividerGradient3
+                                                    .withOpacity(0.1)
                                               ])),
                                         ),
                                         Container(
-                                          padding: const EdgeInsets.only(left: 16),
-                                          child: CustomGradientText(skillScore.substring(2,3),
-                                              style: TextThemeFile.bold40Kunnari(context),
+                                          padding:
+                                              const EdgeInsets.only(left: 16),
+                                          child: CustomGradientText(
+                                              skillScore.substring(2, 3),
+                                              style:
+                                                  TextThemeFile.bold40Kunnari(
+                                                      context),
                                               gradient: LinearGradient(
                                                   begin: Alignment.topLeft,
                                                   end: Alignment.bottomRight,
                                                   colors: [
-                                                    playerSkillGradient1.withOpacity(0.43),
+                                                    playerSkillGradient1
+                                                        .withOpacity(0.43),
                                                     playerSkillGradient2
                                                   ])),
                                         ),
@@ -200,10 +238,15 @@ class SportSkillScore extends StatelessWidget {
                                 ],
                               ),
                               Container(
-                                  margin: const EdgeInsets.only(left: 16, right: 16, top: 22),
-                                  child: Text(LocalizationService().getString('skillScoreDetail', StringConstant.skillScoreDetail),
+                                  margin: const EdgeInsets.only(
+                                      left: 16, right: 16, top: 22),
+                                  child: Text(
+                                    LocalizationService().getString(
+                                        'skillScoreDetail',
+                                        StringConstant.skillScoreDetail),
                                     textAlign: TextAlign.center,
-                                    style: TextThemeFile.white13NormalPoppins(context),
+                                    style: TextThemeFile.white13NormalPoppins(
+                                        context),
                                   ))
                             ],
                           ),
@@ -217,20 +260,30 @@ class SportSkillScore extends StatelessWidget {
                             skillScoreGradient2.withOpacity(0.37)
                           ]),
                         ),
-                        child: Container(width: deviceWidth(context),
+                        child: Container(
+                            width: deviceWidth(context),
                             padding: const EdgeInsets.fromLTRB(16, 11, 16, 11),
                             color: transparent.withOpacity(0.16),
                             child: Row(
                               children: [
-                                SvgPicture.network(imageLink,height: 24,width: 24,),
+                                SvgPicture.network(
+                                  imageLink,
+                                  height: 24,
+                                  width: 24,
+                                ),
                                 sbw(12),
-                                Text(LocalizationService().getString('recentMatches', StringConstant.recentMatches),
-                                  style: TextThemeFile.white14w700Kunnari(context),
+                                Text(
+                                  LocalizationService().getString(
+                                      'recentMatches',
+                                      StringConstant.recentMatches),
+                                  style:
+                                      TextThemeFile.white14w700Kunnari(context),
                                 ),
                               ],
                             )),
                       ),
-                      Expanded(flex: 2,
+                      Expanded(
+                          flex: 2,
                           child: Container(
                             decoration: BoxDecoration(
                               gradient: LinearGradient(colors: [
@@ -240,84 +293,156 @@ class SportSkillScore extends StatelessWidget {
                             ),
                             child: Container(
                               width: deviceWidth(context),
-                              padding: const EdgeInsets.fromLTRB(16, 20, 16, 20),
+                              padding:
+                                  const EdgeInsets.fromLTRB(16, 20, 16, 20),
                               decoration: BoxDecoration(
                                 gradient: LinearGradient(
-                                    begin: Alignment.topLeft, end: Alignment.bottomRight,
+                                    begin: Alignment.topLeft,
+                                    end: Alignment.bottomRight,
                                     colors: [
-                                      transparent.withOpacity(.6), transparent.withOpacity(.8),
-                                      transparent.withOpacity(.8), transparent.withOpacity(1)
+                                      transparent.withOpacity(.6),
+                                      transparent.withOpacity(.8),
+                                      transparent.withOpacity(.8),
+                                      transparent.withOpacity(1)
                                     ]),
                               ),
-                              child:(state is DrawerLoading)
+                              child: (state is DrawerLoading)
                                   ? CustomLoaderSkeleton(
-                                padding: EdgeInsets.zero,
-                                  widget: Container(
-                                padding:const EdgeInsets.only(left: 8,right: 8,top: 8,bottom: 8),
-                                decoration: BoxDecoration(
-                                  color: devinderColor.withOpacity(0.5),
-                                  borderRadius: BorderRadius.circular(8),
-                                  border: Border.all(color: arrowBackground,width: 1.5)
-                                ),
-                                child: Column(crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Row(
-                                      children: [
-                                        Container(height: 20,width: 45,color: lightGrey.withOpacity(0.3),),
-                                        Expanded(child: Container()),
-                                        Container(height: 20,width: deviceWidth(context)*0.4,color: lightGrey.withOpacity(0.3),
+                                      padding: EdgeInsets.zero,
+                                      widget: Container(
+                                        padding: const EdgeInsets.only(
+                                            left: 8,
+                                            right: 8,
+                                            top: 8,
+                                            bottom: 8),
+                                        decoration: BoxDecoration(
+                                            color:
+                                                devinderColor.withOpacity(0.5),
+                                            borderRadius:
+                                                BorderRadius.circular(8),
+                                            border: Border.all(
+                                                color: arrowBackground,
+                                                width: 1.5)),
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Row(
+                                              children: [
+                                                Container(
+                                                  height: 20,
+                                                  width: 45,
+                                                  color: lightGrey
+                                                      .withOpacity(0.3),
+                                                ),
+                                                Expanded(child: Container()),
+                                                Container(
+                                                  height: 20,
+                                                  width: deviceWidth(context) *
+                                                      0.4,
+                                                  color: lightGrey
+                                                      .withOpacity(0.3),
+                                                ),
+                                              ],
+                                            ),
+                                            sb(8),
+                                            Row(
+                                              children: [
+                                                Container(
+                                                  height: 35,
+                                                  width: 35,
+                                                  decoration: BoxDecoration(
+                                                      shape: BoxShape.circle,
+                                                      color: lightGrey
+                                                          .withOpacity(0.3)),
+                                                ),
+                                                sbw(5),
+                                                Container(
+                                                  height: 15,
+                                                  width: 25,
+                                                  decoration: BoxDecoration(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            5),
+                                                    color: lightGrey
+                                                        .withOpacity(0.3),
+                                                  ),
+                                                ),
+                                                sbw(5),
+                                                Container(
+                                                  height: 15,
+                                                  width: 15,
+                                                  decoration: BoxDecoration(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            5),
+                                                    color: lightGrey
+                                                        .withOpacity(0.3),
+                                                  ),
+                                                ),
+                                                sbw(5),
+                                                Container(
+                                                  height: 35,
+                                                  width: 35,
+                                                  decoration: BoxDecoration(
+                                                    shape: BoxShape.circle,
+                                                    color: lightGrey
+                                                        .withOpacity(0.3),
+                                                  ),
+                                                ),
+                                                sbw(5),
+                                                Container(
+                                                  height: 15,
+                                                  width: 25,
+                                                  decoration: BoxDecoration(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            5),
+                                                    color: lightGrey
+                                                        .withOpacity(0.3),
+                                                  ),
+                                                ),
+                                                Expanded(child: Container()),
+                                                Container(
+                                                  height: 20,
+                                                  width: 35,
+                                                  decoration: BoxDecoration(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            5),
+                                                    color: lightGrey
+                                                        .withOpacity(0.3),
+                                                  ),
+                                                )
+                                              ],
+                                            )
+                                          ],
                                         ),
-                                      ],
+                                      ),
+                                      listLength: 3)
+                                  : ListView.builder(
+                                      itemCount: userStatsModel
+                                              ?.data?.recentMatches?.length ??
+                                          0,
+                                      itemBuilder: (context, index) {
+                                        int currentSportId = userStatsModel
+                                                ?.data
+                                                ?.recentMatches?[index]
+                                                .matchDetails
+                                                ?.sportId ??
+                                            1;
+                                        return (sportId ==
+                                                    (currentSportId - 1)) ||
+                                                sportId == 0
+                                            ? CustomSkillScoreRecentMatchesCard(
+                                                recentMatches: userStatsModel
+                                                            ?.data
+                                                            ?.recentMatches?[
+                                                        index] ??
+                                                    RecentMatches())
+                                            : const SizedBox();
+                                      },
                                     ),
-                                    sb(8),
-                                    Row(
-                                      children: [
-                                        Container(
-                                          height: 35,width: 35,decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          color: lightGrey.withOpacity(0.3)),
-                                        ),
-                                        sbw(5),
-                                        Container(
-                                          height: 15,width: 25,decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(5),
-                                          color: lightGrey.withOpacity(0.3),
-                                        ),),sbw(5),
-                                        Container(
-                                          height: 15,width: 15,decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(5),
-                                          color: lightGrey.withOpacity(0.3),),
-                                        ),sbw(5),
-                                        Container(
-                                          height: 35,width: 35,decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          color: lightGrey.withOpacity(0.3),),
-                                        ),sbw(5),
-                                        Container(
-                                          height: 15,width: 25,decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(5),
-                                          color: lightGrey.withOpacity(0.3),
-                                        ),
-                                        ),
-                                        Expanded(child: Container()),
-                                        Container(
-                                          height: 20,width: 35,decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(5),
-                                          color: lightGrey.withOpacity(0.3),),
-                                        )
-                                      ],
-                                    )
-                                  ],
-                                ),
-                              ), listLength: 3)
-                                  : SingleChildScrollView(
-                                child: Column(
-                                  children:List.generate(userStatsModel?.data?.recentMatches?.length??0, (index){
-                                    int currentSportId=userStatsModel?.data?.recentMatches?[index].matchDetails?.sportId??1;
-                                    return (sportId==(currentSportId-1)) || sportId ==0?CustomSkillScoreRecentMatchesCard(recentMatches: userStatsModel?.data?.recentMatches?[index]??RecentMatches()):const SizedBox();
-                                  })
-                                ),
-                              ),
                             ),
                           ))
                     ],

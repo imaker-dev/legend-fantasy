@@ -237,33 +237,15 @@ String calculateTimeUntilMatchStart(int matchStartTimestamp) {
   }
 }
  //time convert to IST
-String formatDateToIST(dynamic value, {String? format}) {
-  if (value == null) return '';
-
-  DateTime utcDateTime;
-
-  if (value is int) {
-    utcDateTime =
-        DateTime.fromMillisecondsSinceEpoch(value, isUtc: true);
-  } else {
-    utcDateTime = DateTime.parse(value.toString()).toUtc();
-  }
-
-  final istDateTime =
-  utcDateTime.add(const Duration(hours: 5, minutes: 30));
-
-  return DateFormat(format ?? 'dd MMM, hh:mm a').format(istDateTime);
+String formatDateToIST(int gmtTimestamp,{String? format}) {
+  // Convert the GMT timestamp to DateTime
+  DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(gmtTimestamp, isUtc: true);
+  // Convert GMT to IST
+  DateTime istDateTime = dateTime.add(const Duration(hours: 5, minutes: 30));
+  // Format the DateTime to the desired format
+  String formattedDate = DateFormat(format??'dd MMM, hh:mm a').format(istDateTime);
+  return formattedDate;
 }
-
-// String formatDateToIST(int gmtTimestamp,{String? format}) {
-//   // Convert the GMT timestamp to DateTime
-//   DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(gmtTimestamp, isUtc: true);
-//   // Convert GMT to IST
-//   DateTime istDateTime = dateTime.add(const Duration(hours: 5, minutes: 30));
-//   // Format the DateTime to the desired format
-//   String formattedDate = DateFormat(format??'dd MMM, hh:mm a').format(istDateTime);
-//   return formattedDate;
-// }
 //time convert to IST check for today
 String formatDateStringToToday(String dateString) {
   // Define the input date format

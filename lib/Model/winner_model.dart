@@ -106,12 +106,9 @@ class DataWinner {
     seriesName = json['seriesName'];
     matchDesc = json['matchDesc'];
     matchFormat = json['matchFormat'];
-    startDate = json.containsKey('matchStartTimestamp') &&
-            json['matchStartTimestamp'] != null &&
-            json['matchStartTimestamp'].toString().isNotEmpty
-        ? json['matchStartTimestamp'].toString()
-        : (json.containsKey('startDate') ? json['startDate'] : '0');
-    endDate = json['endDate'];
+    startDate =
+        json.containsKey('startDate') ? json['startDate'].toString() : '0';
+    endDate = json.containsKey('endDate') ? json['endDate'].toString() : '';
     state = json['state'];
     status = json['status'];
     team1 = json['team1'] != null ? Team1.fromJson(json['team1']) : null;
@@ -270,12 +267,8 @@ class ContestDocs {
     contestType = json['contestType'];
     matchDesc = json['matchDesc'];
     matchFormat = json['matchFormat'];
-    startDate = json.containsKey('matchStartTimestamp') &&
-            json['matchStartTimestamp'] != null &&
-            json['matchStartTimestamp'].toString().isNotEmpty
-        ? json['matchStartTimestamp'].toString()
-        : (json.containsKey('startDate') ? json['startDate'] : '0');
-    endDate = json['endDate'];
+    startDate = json['startDate']?.toString() ?? '';
+    endDate = json['endDate']?.toString() ?? '';
     status = json['status'];
     perUserTeams = json['perUserTeams'];
     isContestActive = json['isContestActive'];

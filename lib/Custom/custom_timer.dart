@@ -27,7 +27,6 @@ class _CustomTimerState extends State<CustomTimer> {
   }
 
   void startTimers() {
-    print("widget.startDate ${widget.startDate}");
     remainingSeconds =
         calculateRemainingSeconds(int.tryParse(widget.startDate) ?? 0);
     timer = Timer.periodic(const Duration(seconds: 1), (timer) {

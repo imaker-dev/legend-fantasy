@@ -121,12 +121,9 @@ class UpcomingMatchData {
     seriesName = json.containsKey('seriesName') ? json['seriesName'] : '';
     matchDesc = json.containsKey('matchDesc') ? json['matchDesc'] : '';
     matchFormat = json.containsKey('matchFormat') ? json['matchFormat'] : '';
-    startDate = json.containsKey('matchStartTimestamp') &&
-            json['matchStartTimestamp'] != null &&
-            json['matchStartTimestamp'].toString().isNotEmpty
-        ? json['matchStartTimestamp'].toString()
-        : (json.containsKey('startDate') ? json['startDate'] : '0');
-    endDate = json.containsKey('endDate') ? json['endDate'] : '';
+    startDate =
+        json.containsKey('startDate') ? json['startDate'].toString() : '0';
+    endDate = json.containsKey('endDate') ? json['endDate'].toString() : '';
     state = json.containsKey('state') ? json['state'] : '';
     status = json.containsKey('status') ? json['status'] : '';
     team1 = json.containsKey('team1') ? Team1.fromJson(json['team1']) : Team1();

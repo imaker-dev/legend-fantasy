@@ -484,11 +484,8 @@ class LastMatches {
     bowlingPoints =
         json.containsKey('bowlingPoints') ? json['bowlingPoints'] : 0;
     otherPoints = json.containsKey('otherPoints') ? json['otherPoints'] : 0;
-    startDate = json.containsKey('matchStartTimestamp') &&
-            json['matchStartTimestamp'] != null &&
-            json['matchStartTimestamp'].toString().isNotEmpty
-        ? json['matchStartTimestamp'].toString()
-        : (json.containsKey('startDate') ? json['startDate'] : '0');
+    startDate =
+        json.containsKey('startDate') ? json['startDate'].toString() : '0';
     state = json.containsKey('state') ? json['state'] : '';
     status = json.containsKey('status') ? json['status'] : '';
     team1 = (json.containsKey('team1') && json['team1'] != null)

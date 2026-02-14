@@ -398,11 +398,7 @@ class MatchData {
 
   MatchData.fromJson(Map<String, dynamic> json) {
     seriesId = json['seriesId'];
-    startDate = json.containsKey('matchStartTimestamp') &&
-            json['matchStartTimestamp'] != null &&
-            json['matchStartTimestamp'].toString().isNotEmpty
-        ? json['matchStartTimestamp'].toString()
-        : (json.containsKey('startDate') ? json['startDate'] : '0');
+    startDate = json['startDate']?.toString() ?? '';
     sportId = json['sportId'];
     state = json['state'];
     team1 = json['team1'] != null ? Team1.fromJson(json['team1']) : null;

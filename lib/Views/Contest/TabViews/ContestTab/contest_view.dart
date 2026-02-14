@@ -508,15 +508,12 @@ class _ContestViewState extends State<ContestView> {
                             ),
                             listLength: 10)
                         : (contestModel?.data?.isNotEmpty ?? false)
-                            ? SingleChildScrollView(
+                            ? ListView.builder(
                                 controller: scrollController,
-                                scrollDirection: Axis.vertical,
                                 physics: const BouncingScrollPhysics(),
                                 padding: const EdgeInsets.only(bottom: 35),
-                                child: Column(
-                                    children: List.generate(
-                                        contestModel?.data?.length ?? 0,
-                                        (mainIndex) {
+                                itemCount: contestModel?.data?.length ?? 0,
+                                itemBuilder: (context, mainIndex) {
                                   return Container(
                                     key: _keys[mainIndex],
                                     // margin: const EdgeInsets.only(bottom: 16),
@@ -956,7 +953,7 @@ class _ContestViewState extends State<ContestView> {
                                       ],
                                     ),
                                   );
-                                })),
+                                },
                               )
                             : Container(
                                 margin: const EdgeInsets.fromLTRB(30, 0, 30, 0),

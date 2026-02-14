@@ -188,12 +188,9 @@ class ContestData {
     contestType = json.containsKey('contestType') ? json['contestType'] : '';
     matchDesc = json.containsKey('matchDesc') ? json['matchDesc'] : '';
     matchFormat = json.containsKey('matchFormat') ? json['matchFormat'] : '';
-    startDate = json.containsKey('matchStartTimestamp') &&
-            json['matchStartTimestamp'] != null &&
-            json['matchStartTimestamp'].toString().isNotEmpty
-        ? json['matchStartTimestamp'].toString()
-        : (json.containsKey('startDate') ? json['startDate'] : '0');
-    endDate = json.containsKey('endDate') ? json['endDate'] : '';
+    startDate =
+        json.containsKey('startDate') ? json['startDate'].toString() : '';
+    endDate = json.containsKey('endDate') ? json['endDate'].toString() : '';
     isContestActive =
         json.containsKey('isContestActive') ? json['isContestActive'] : false;
     status = json.containsKey('status') ? json['status'] : '';

@@ -781,1898 +781,2009 @@ class _SelectCaptainViewState extends State<SelectCaptainView> {
                         Column(
                           children: [
                             //wicket-Keeper
-                            Column(
-                                children: List.generate(wkList.length, (index) {
-                              String role = "";
-                              String teamname = "";
-                              if (initialTab == 0) {
-                                switch (wkList[index].role) {
-                                  case StringConstant.wkRole:
-                                    role = 'WK';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.allRole:
-                                    role = 'AR';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.batRole:
-                                    role = 'BAT';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.bowlRole:
-                                    role = 'BOW';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  default:
-                                    role = "AR";
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                  //print('Unknown role: ${player.role}');
+                            ListView.builder(
+                              shrinkWrap: true,
+                              physics: const NeverScrollableScrollPhysics(),
+                              itemCount: wkList.length,
+                              itemBuilder: (context, index) {
+                                String role = "";
+                                String teamname = "";
+                                if (initialTab == 0) {
+                                  switch (wkList[index].role) {
+                                    case StringConstant.wkRole:
+                                      role = 'WK';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.allRole:
+                                      role = 'AR';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.batRole:
+                                      role = 'BAT';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.bowlRole:
+                                      role = 'BOW';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    default:
+                                      role = "AR";
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                    //print('Unknown role: ${player.role}');
+                                  }
+                                } else if (initialTab == 1) {
+                                  switch (wkList[index].role) {
+                                    case StringConstant.gkRole:
+                                      role = 'GK';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.midRole:
+                                      role = 'MID';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.forRole:
+                                      role = 'ST';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.defRole:
+                                      role = 'DEF';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    default:
+                                      role = "MID";
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                    //print('Unknown role: ${player.role}');
+                                  }
+                                } else if (initialTab == 2) {
+                                  switch (wkList[index].role) {
+                                    case StringConstant.guardRole:
+                                      role = 'G';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.forRole:
+                                      role = 'F';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.centerRole:
+                                      role = 'C';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    default:
+                                      role = "F";
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                    //print('Unknown role: ${player.role}');
+                                  }
+                                } else if (initialTab == 3) {
+                                  switch (wkList[index].role) {
+                                    case StringConstant.oFRole1:
+                                    case StringConstant.oFRole2:
+                                    case StringConstant.oFRole3:
+                                    case StringConstant.oFRole4:
+                                      role = 'OF';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.pRole:
+                                      role = 'P';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.iFRole1:
+                                    case StringConstant.iFRole2:
+                                    case StringConstant.iFRole3:
+                                    case StringConstant.iFRole4:
+                                      role = 'IF';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.cRole:
+                                      role = 'C';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    default:
+                                      role = "IF";
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                    //print('Unknown role: ${player.role}');
+                                  }
+                                } else if (initialTab == 4) {
+                                  switch (wkList[index].role) {
+                                    case StringConstant.defenderRole1:
+                                    case StringConstant.defenderRole2:
+                                    case StringConstant.defenderRole3:
+                                    case StringConstant.defenderRole4:
+                                    case StringConstant.defenderRole5:
+                                      role = 'DEF';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.allRounderRole:
+                                      role = 'ALL';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.riderRole:
+                                      role = 'RAI';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    default:
+                                      role = "DEF";
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          wkList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                  }
                                 }
-                              } else if (initialTab == 1) {
-                                switch (wkList[index].role) {
-                                  case StringConstant.gkRole:
-                                    role = 'GK';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.midRole:
-                                    role = 'MID';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.forRole:
-                                    role = 'ST';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.defRole:
-                                    role = 'DEF';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  default:
-                                    role = "MID";
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                  //print('Unknown role: ${player.role}');
-                                }
-                              } else if (initialTab == 2) {
-                                switch (wkList[index].role) {
-                                  case StringConstant.guardRole:
-                                    role = 'G';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.forRole:
-                                    role = 'F';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.centerRole:
-                                    role = 'C';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  default:
-                                    role = "F";
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                  //print('Unknown role: ${player.role}');
-                                }
-                              } else if (initialTab == 3) {
-                                switch (wkList[index].role) {
-                                  case StringConstant.oFRole1:
-                                  case StringConstant.oFRole2:
-                                  case StringConstant.oFRole3:
-                                  case StringConstant.oFRole4:
-                                    role = 'OF';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.pRole:
-                                    role = 'P';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.iFRole1:
-                                  case StringConstant.iFRole2:
-                                  case StringConstant.iFRole3:
-                                  case StringConstant.iFRole4:
-                                    role = 'IF';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.cRole:
-                                    role = 'C';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  default:
-                                    role = "IF";
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                  //print('Unknown role: ${player.role}');
-                                }
-                              } else if (initialTab == 4) {
-                                switch (wkList[index].role) {
-                                  case StringConstant.defenderRole1:
-                                  case StringConstant.defenderRole2:
-                                  case StringConstant.defenderRole3:
-                                  case StringConstant.defenderRole4:
-                                  case StringConstant.defenderRole5:
-                                    role = 'DEF';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.allRounderRole:
-                                    role = 'ALL';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.riderRole:
-                                    role = 'RAI';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  default:
-                                    role = "DEF";
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        wkList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                }
-                              }
 
-                              return CustomSelectCaptainCard(
-                                isGuruCaptain: wkList[index].playerId ==
-                                        widget.guruCaptainId
-                                    ? true
-                                    : false,
-                                isGuruViceCaptain: wkList[index].playerId ==
-                                        widget.guruViceCaptainId
-                                    ? true
-                                    : false,
-                                playerId: '${wkList[index].playerId}',
-                                imageUrl: wkList[index].image ??
-                                    ImagePathConstant.networkImage2,
-                                playerName: wkList[index].name ?? '',
-                                points: wkList[index].points ?? '',
-                                selectCaptainPr: wkList[index].asCaptain ?? '',
-                                selectVicePr: wkList[index].asViceCaptain ?? '',
-                                captainBtnEnable:
-                                    captainPlayerId != "" ? false : true,
-                                viceCaptainBtnEnable:
-                                    viceCaptainPlayerId != "" ? false : true,
-                                teamName: teamname,
-                                role: role,
-                                cBtnClick: (String captainId) {
-                                  context
-                                      .read<CreateTeamCubit>()
-                                      .selectCaptain(captainId);
-                                },
-                                vcBtnClick: (String vcCaptainId) {
-                                  context
-                                      .read<CreateTeamCubit>()
-                                      .selectViceCaptain(vcCaptainId);
-                                },
-                                selectedCaptainId: captainPlayerId,
-                                selectedViceCaptainId: viceCaptainPlayerId,
-                                matchId:
-                                    widget.upcomingMatchModel.matchId ?? '',
-                                infoTap: () {
-                                  callNextScreen(context, AppRoute.playerInfo,
-                                      argument: {
-                                        'player': wkList[index],
-                                        'matchId':
-                                            widget.upcomingMatchModel.matchId,
-                                        'playerFullInfo': true,
-                                        'teamId': '',
-                                        'sportId': initialTab
-                                      });
-                                },
-                              );
-                            })),
+                                return CustomSelectCaptainCard(
+                                  isGuruCaptain: wkList[index].playerId ==
+                                          widget.guruCaptainId
+                                      ? true
+                                      : false,
+                                  isGuruViceCaptain: wkList[index].playerId ==
+                                          widget.guruViceCaptainId
+                                      ? true
+                                      : false,
+                                  playerId: '${wkList[index].playerId}',
+                                  imageUrl: wkList[index].image ??
+                                      ImagePathConstant.networkImage2,
+                                  playerName: wkList[index].name ?? '',
+                                  points: wkList[index].points ?? '',
+                                  selectCaptainPr:
+                                      wkList[index].asCaptain ?? '',
+                                  selectVicePr:
+                                      wkList[index].asViceCaptain ?? '',
+                                  captainBtnEnable:
+                                      captainPlayerId != "" ? false : true,
+                                  viceCaptainBtnEnable:
+                                      viceCaptainPlayerId != "" ? false : true,
+                                  teamName: teamname,
+                                  role: role,
+                                  cBtnClick: (String captainId) {
+                                    context
+                                        .read<CreateTeamCubit>()
+                                        .selectCaptain(captainId);
+                                  },
+                                  vcBtnClick: (String vcCaptainId) {
+                                    context
+                                        .read<CreateTeamCubit>()
+                                        .selectViceCaptain(vcCaptainId);
+                                  },
+                                  selectedCaptainId: captainPlayerId,
+                                  selectedViceCaptainId: viceCaptainPlayerId,
+                                  matchId:
+                                      widget.upcomingMatchModel.matchId ?? '',
+                                  infoTap: () {
+                                    callNextScreen(context, AppRoute.playerInfo,
+                                        argument: {
+                                          'player': wkList[index],
+                                          'matchId':
+                                              widget.upcomingMatchModel.matchId,
+                                          'playerFullInfo': true,
+                                          'teamId': '',
+                                          'sportId': initialTab
+                                        });
+                                  },
+                                );
+                              },
+                            ),
                             //Batsmen
-                            Column(
-                                children:
-                                    List.generate(batList.length, (index) {
-                              String role = "";
-                              String teamname = "";
-                              if (initialTab == 0) {
-                                switch (batList[index].role) {
-                                  case StringConstant.wkRole:
-                                    role = 'WK';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.allRole:
-                                    role = 'AR';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.batRole:
-                                    role = 'BAT';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.bowlRole:
-                                    role = 'BOW';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  default:
-                                    role = "AR";
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                  //print('Unknown role: ${player.role}');
-                                }
-                              } else if (initialTab == 1) {
-                                switch (batList[index].role) {
-                                  case StringConstant.gkRole:
-                                    role = 'GK';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.midRole:
-                                    role = 'MID';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.forRole:
-                                    role = 'ST';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.defRole:
-                                    role = 'DEF';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  default:
-                                    role = "MID";
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                  //print('Unknown role: ${player.role}');
-                                }
-                              } else if (initialTab == 2) {
-                                switch (batList[index].role) {
-                                  case StringConstant.guardRole:
-                                    role = 'G';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.forRole:
-                                    role = 'F';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.centerRole:
-                                    role = 'C';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  default:
-                                    role = "F";
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                  //print('Unknown role: ${player.role}');
-                                }
-                              } else if (initialTab == 3) {
-                                switch (batList[index].role) {
-                                  case StringConstant.oFRole1:
-                                  case StringConstant.oFRole2:
-                                  case StringConstant.oFRole3:
-                                  case StringConstant.oFRole4:
-                                    role = 'OF';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.pRole:
-                                    role = 'P';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.iFRole1:
-                                  case StringConstant.iFRole2:
-                                  case StringConstant.iFRole3:
-                                  case StringConstant.iFRole4:
-                                    role = 'IF';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.cRole:
-                                    role = 'C';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  default:
-                                    role = "IF";
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                  //print('Unknown role: ${player.role}');
-                                }
-                              } else if (initialTab == 4) {
-                                switch (batList[index].role) {
-                                  case StringConstant.defenderRole1:
-                                  case StringConstant.defenderRole2:
-                                  case StringConstant.defenderRole3:
-                                  case StringConstant.defenderRole4:
-                                  case StringConstant.defenderRole5:
-                                    role = 'DEF';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.allRounderRole:
-                                    role = 'ALL';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.riderRole:
-                                    role = 'RAI';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
+                            ListView.builder(
+                              shrinkWrap: true,
+                              physics: const NeverScrollableScrollPhysics(),
+                              itemCount: batList.length,
+                              itemBuilder: (context, index) {
+                                String role = "";
+                                String teamname = "";
+                                if (initialTab == 0) {
+                                  switch (batList[index].role) {
+                                    case StringConstant.wkRole:
+                                      role = 'WK';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.allRole:
+                                      role = 'AR';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.batRole:
+                                      role = 'BAT';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.bowlRole:
+                                      role = 'BOW';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    default:
+                                      role = "AR";
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                    //print('Unknown role: ${player.role}');
+                                  }
+                                } else if (initialTab == 1) {
+                                  switch (batList[index].role) {
+                                    case StringConstant.gkRole:
+                                      role = 'GK';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.midRole:
+                                      role = 'MID';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.forRole:
+                                      role = 'ST';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.defRole:
+                                      role = 'DEF';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    default:
+                                      role = "MID";
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                    //print('Unknown role: ${player.role}');
+                                  }
+                                } else if (initialTab == 2) {
+                                  switch (batList[index].role) {
+                                    case StringConstant.guardRole:
+                                      role = 'G';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.forRole:
+                                      role = 'F';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.centerRole:
+                                      role = 'C';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    default:
+                                      role = "F";
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                    //print('Unknown role: ${player.role}');
+                                  }
+                                } else if (initialTab == 3) {
+                                  switch (batList[index].role) {
+                                    case StringConstant.oFRole1:
+                                    case StringConstant.oFRole2:
+                                    case StringConstant.oFRole3:
+                                    case StringConstant.oFRole4:
+                                      role = 'OF';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.pRole:
+                                      role = 'P';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.iFRole1:
+                                    case StringConstant.iFRole2:
+                                    case StringConstant.iFRole3:
+                                    case StringConstant.iFRole4:
+                                      role = 'IF';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.cRole:
+                                      role = 'C';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    default:
+                                      role = "IF";
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                    //print('Unknown role: ${player.role}');
+                                  }
+                                } else if (initialTab == 4) {
+                                  switch (batList[index].role) {
+                                    case StringConstant.defenderRole1:
+                                    case StringConstant.defenderRole2:
+                                    case StringConstant.defenderRole3:
+                                    case StringConstant.defenderRole4:
+                                    case StringConstant.defenderRole5:
+                                      role = 'DEF';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.allRounderRole:
+                                      role = 'ALL';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.riderRole:
+                                      role = 'RAI';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
 
-                                  default:
-                                    role = "DEF";
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        batList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                  //print('Unknown role: ${player.role}');
+                                    default:
+                                      role = "DEF";
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          batList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                    //print('Unknown role: ${player.role}');
+                                  }
                                 }
-                              }
 
-                              return CustomSelectCaptainCard(
-                                isGuruCaptain: batList[index].playerId ==
-                                        widget.guruCaptainId
-                                    ? true
-                                    : false,
-                                isGuruViceCaptain: batList[index].playerId ==
-                                        widget.guruViceCaptainId
-                                    ? true
-                                    : false,
-                                playerId: '${batList[index].playerId}',
-                                imageUrl: batList[index].image ??
-                                    ImagePathConstant.networkImage2,
-                                playerName: batList[index].name ?? '',
-                                points: batList[index].points ?? '',
-                                selectCaptainPr: batList[index].asCaptain ?? '',
-                                selectVicePr:
-                                    batList[index].asViceCaptain ?? '',
-                                captainBtnEnable:
-                                    captainPlayerId != "" ? false : true,
-                                viceCaptainBtnEnable:
-                                    viceCaptainPlayerId != "" ? false : true,
-                                teamName: teamname,
-                                role: role,
-                                cBtnClick: (String captainId) {
-                                  context
-                                      .read<CreateTeamCubit>()
-                                      .selectCaptain(captainId);
-                                },
-                                vcBtnClick: (String vcCaptainId) {
-                                  context
-                                      .read<CreateTeamCubit>()
-                                      .selectViceCaptain(vcCaptainId);
-                                },
-                                selectedCaptainId: captainPlayerId,
-                                selectedViceCaptainId: viceCaptainPlayerId,
-                                matchId:
-                                    widget.upcomingMatchModel.matchId ?? '',
-                                infoTap: () {
-                                  callNextScreen(context, AppRoute.playerInfo,
-                                      argument: {
-                                        'player': batList[index],
-                                        'matchId':
-                                            widget.upcomingMatchModel.matchId,
-                                        'playerFullInfo': true,
-                                        'teamId': '',
-                                        'sportId': initialTab
-                                      });
-                                },
-                              );
-                            })),
+                                return CustomSelectCaptainCard(
+                                  isGuruCaptain: batList[index].playerId ==
+                                          widget.guruCaptainId
+                                      ? true
+                                      : false,
+                                  isGuruViceCaptain: batList[index].playerId ==
+                                          widget.guruViceCaptainId
+                                      ? true
+                                      : false,
+                                  playerId: '${batList[index].playerId}',
+                                  imageUrl: batList[index].image ??
+                                      ImagePathConstant.networkImage2,
+                                  playerName: batList[index].name ?? '',
+                                  points: batList[index].points ?? '',
+                                  selectCaptainPr:
+                                      batList[index].asCaptain ?? '',
+                                  selectVicePr:
+                                      batList[index].asViceCaptain ?? '',
+                                  captainBtnEnable:
+                                      captainPlayerId != "" ? false : true,
+                                  viceCaptainBtnEnable:
+                                      viceCaptainPlayerId != "" ? false : true,
+                                  teamName: teamname,
+                                  role: role,
+                                  cBtnClick: (String captainId) {
+                                    context
+                                        .read<CreateTeamCubit>()
+                                        .selectCaptain(captainId);
+                                  },
+                                  vcBtnClick: (String vcCaptainId) {
+                                    context
+                                        .read<CreateTeamCubit>()
+                                        .selectViceCaptain(vcCaptainId);
+                                  },
+                                  selectedCaptainId: captainPlayerId,
+                                  selectedViceCaptainId: viceCaptainPlayerId,
+                                  matchId:
+                                      widget.upcomingMatchModel.matchId ?? '',
+                                  infoTap: () {
+                                    callNextScreen(context, AppRoute.playerInfo,
+                                        argument: {
+                                          'player': batList[index],
+                                          'matchId':
+                                              widget.upcomingMatchModel.matchId,
+                                          'playerFullInfo': true,
+                                          'teamId': '',
+                                          'sportId': initialTab
+                                        });
+                                  },
+                                );
+                              },
+                            ),
                             //Bowler
-                            Column(
-                                children:
-                                    List.generate(bowlList.length, (index) {
-                              String role = "";
-                              String teamname = "";
-                              if (initialTab == 0) {
-                                switch (bowlList[index].role) {
-                                  case StringConstant.wkRole:
-                                    role = 'WK';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.allRole:
-                                    role = 'AR';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.batRole:
-                                    role = 'BAT';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.bowlRole:
-                                    role = 'BOW';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  default:
-                                    role = "AR";
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                  //print('Unknown role: ${player.role}');
+                            ListView.builder(
+                              shrinkWrap: true,
+                              physics: const NeverScrollableScrollPhysics(),
+                              itemCount: bowlList.length,
+                              itemBuilder: (context, index) {
+                                String role = "";
+                                String teamname = "";
+                                if (initialTab == 0) {
+                                  switch (bowlList[index].role) {
+                                    case StringConstant.wkRole:
+                                      role = 'WK';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.allRole:
+                                      role = 'AR';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.batRole:
+                                      role = 'BAT';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.bowlRole:
+                                      role = 'BOW';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    default:
+                                      role = "AR";
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                    //print('Unknown role: ${player.role}');
+                                  }
+                                } else if (initialTab == 1) {
+                                  switch (bowlList[index].role) {
+                                    case StringConstant.gkRole:
+                                      role = 'GK';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.midRole:
+                                      role = 'MID';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.forRole:
+                                      role = 'ST';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.defRole:
+                                      role = 'DEF';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    default:
+                                      role = "MID";
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                    //print('Unknown role: ${player.role}');
+                                  }
+                                } else if (initialTab == 2) {
+                                  switch (bowlList[index].role) {
+                                    case StringConstant.guardRole:
+                                      role = 'G';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.forRole:
+                                      role = 'F';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.centerRole:
+                                      role = 'C';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    default:
+                                      role = "F";
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                    //print('Unknown role: ${player.role}');
+                                  }
+                                } else if (initialTab == 3) {
+                                  switch (bowlList[index].role) {
+                                    case StringConstant.oFRole1:
+                                    case StringConstant.oFRole2:
+                                    case StringConstant.oFRole3:
+                                    case StringConstant.oFRole4:
+                                      role = 'OF';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.pRole:
+                                      role = 'P';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.iFRole1:
+                                    case StringConstant.iFRole2:
+                                    case StringConstant.iFRole3:
+                                    case StringConstant.iFRole4:
+                                      role = 'IF';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.cRole:
+                                      role = 'C';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    default:
+                                      role = "IF";
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                    //print('Unknown role: ${player.role}');
+                                  }
+                                } else if (initialTab == 4) {
+                                  switch (bowlList[index].role) {
+                                    case StringConstant.defenderRole1:
+                                    case StringConstant.defenderRole2:
+                                    case StringConstant.defenderRole3:
+                                    case StringConstant.defenderRole4:
+                                    case StringConstant.defenderRole5:
+                                      role = 'DEF';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.allRounderRole:
+                                      role = 'ALL';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.riderRole:
+                                      role = 'RAI';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    default:
+                                      role = "DEF";
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          bowlList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                    //print('Unknown role: ${player.role}');
+                                  }
                                 }
-                              } else if (initialTab == 1) {
-                                switch (bowlList[index].role) {
-                                  case StringConstant.gkRole:
-                                    role = 'GK';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.midRole:
-                                    role = 'MID';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.forRole:
-                                    role = 'ST';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.defRole:
-                                    role = 'DEF';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  default:
-                                    role = "MID";
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                  //print('Unknown role: ${player.role}');
-                                }
-                              } else if (initialTab == 2) {
-                                switch (bowlList[index].role) {
-                                  case StringConstant.guardRole:
-                                    role = 'G';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.forRole:
-                                    role = 'F';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.centerRole:
-                                    role = 'C';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  default:
-                                    role = "F";
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                  //print('Unknown role: ${player.role}');
-                                }
-                              } else if (initialTab == 3) {
-                                switch (bowlList[index].role) {
-                                  case StringConstant.oFRole1:
-                                  case StringConstant.oFRole2:
-                                  case StringConstant.oFRole3:
-                                  case StringConstant.oFRole4:
-                                    role = 'OF';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.pRole:
-                                    role = 'P';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.iFRole1:
-                                  case StringConstant.iFRole2:
-                                  case StringConstant.iFRole3:
-                                  case StringConstant.iFRole4:
-                                    role = 'IF';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.cRole:
-                                    role = 'C';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  default:
-                                    role = "IF";
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                  //print('Unknown role: ${player.role}');
-                                }
-                              } else if (initialTab == 4) {
-                                switch (bowlList[index].role) {
-                                  case StringConstant.defenderRole1:
-                                  case StringConstant.defenderRole2:
-                                  case StringConstant.defenderRole3:
-                                  case StringConstant.defenderRole4:
-                                  case StringConstant.defenderRole5:
-                                    role = 'DEF';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.allRounderRole:
-                                    role = 'ALL';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.riderRole:
-                                    role = 'RAI';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  default:
-                                    role = "DEF";
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        bowlList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                  //print('Unknown role: ${player.role}');
-                                }
-                              }
 
-                              return CustomSelectCaptainCard(
-                                isGuruCaptain: bowlList[index].playerId ==
-                                        widget.guruCaptainId
-                                    ? true
-                                    : false,
-                                isGuruViceCaptain: bowlList[index].playerId ==
-                                        widget.guruViceCaptainId
-                                    ? true
-                                    : false,
-                                playerId: '${bowlList[index].playerId}',
-                                imageUrl: bowlList[index].image ??
-                                    ImagePathConstant.networkImage2,
-                                playerName: bowlList[index].name ?? '',
-                                points: bowlList[index].points ?? '',
-                                selectCaptainPr:
-                                    bowlList[index].asCaptain ?? '0',
-                                selectVicePr:
-                                    bowlList[index].asViceCaptain ?? '0',
-                                captainBtnEnable:
-                                    captainPlayerId != "" ? false : true,
-                                viceCaptainBtnEnable:
-                                    viceCaptainPlayerId != "" ? false : true,
-                                teamName: teamname,
-                                role: role,
-                                cBtnClick: (String captainId) {
-                                  context
-                                      .read<CreateTeamCubit>()
-                                      .selectCaptain(captainId);
-                                },
-                                vcBtnClick: (String vcCaptainId) {
-                                  context
-                                      .read<CreateTeamCubit>()
-                                      .selectViceCaptain(vcCaptainId);
-                                },
-                                selectedCaptainId: captainPlayerId,
-                                selectedViceCaptainId: viceCaptainPlayerId,
-                                matchId:
-                                    widget.upcomingMatchModel.matchId ?? '',
-                                infoTap: () {
-                                  callNextScreen(context, AppRoute.playerInfo,
-                                      argument: {
-                                        'player': bowlList[index],
-                                        'matchId':
-                                            widget.upcomingMatchModel.matchId,
-                                        'playerFullInfo': true,
-                                        'teamId': '',
-                                        'sportId': initialTab
-                                      });
-                                },
-                              );
-                            })),
+                                return CustomSelectCaptainCard(
+                                  isGuruCaptain: bowlList[index].playerId ==
+                                          widget.guruCaptainId
+                                      ? true
+                                      : false,
+                                  isGuruViceCaptain: bowlList[index].playerId ==
+                                          widget.guruViceCaptainId
+                                      ? true
+                                      : false,
+                                  playerId: '${bowlList[index].playerId}',
+                                  imageUrl: bowlList[index].image ??
+                                      ImagePathConstant.networkImage2,
+                                  playerName: bowlList[index].name ?? '',
+                                  points: bowlList[index].points ?? '',
+                                  selectCaptainPr:
+                                      bowlList[index].asCaptain ?? '0',
+                                  selectVicePr:
+                                      bowlList[index].asViceCaptain ?? '0',
+                                  captainBtnEnable:
+                                      captainPlayerId != "" ? false : true,
+                                  viceCaptainBtnEnable:
+                                      viceCaptainPlayerId != "" ? false : true,
+                                  teamName: teamname,
+                                  role: role,
+                                  cBtnClick: (String captainId) {
+                                    context
+                                        .read<CreateTeamCubit>()
+                                        .selectCaptain(captainId);
+                                  },
+                                  vcBtnClick: (String vcCaptainId) {
+                                    context
+                                        .read<CreateTeamCubit>()
+                                        .selectViceCaptain(vcCaptainId);
+                                  },
+                                  selectedCaptainId: captainPlayerId,
+                                  selectedViceCaptainId: viceCaptainPlayerId,
+                                  matchId:
+                                      widget.upcomingMatchModel.matchId ?? '',
+                                  infoTap: () {
+                                    callNextScreen(context, AppRoute.playerInfo,
+                                        argument: {
+                                          'player': bowlList[index],
+                                          'matchId':
+                                              widget.upcomingMatchModel.matchId,
+                                          'playerFullInfo': true,
+                                          'teamId': '',
+                                          'sportId': initialTab
+                                        });
+                                  },
+                                );
+                              },
+                            ),
                             //AllRounder
-                            Column(
-                                children: List.generate(arList.length, (index) {
-                              String role = "";
-                              String teamname = "";
-                              if (initialTab == 0) {
-                                switch (arList[index].role) {
-                                  case StringConstant.wkRole:
-                                    role = 'WK';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.allRole:
-                                    role = 'AR';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.batRole:
-                                    role = 'BAT';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.bowlRole:
-                                    role = 'BOW';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  default:
-                                    role = "AR";
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                  //print('Unknown role: ${player.role}');
+                            ListView.builder(
+                              shrinkWrap: true,
+                              physics: const NeverScrollableScrollPhysics(),
+                              itemCount: arList.length,
+                              itemBuilder: (context, index) {
+                                String role = "";
+                                String teamname = "";
+                                if (initialTab == 0) {
+                                  switch (arList[index].role) {
+                                    case StringConstant.wkRole:
+                                      role = 'WK';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.allRole:
+                                      role = 'AR';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.batRole:
+                                      role = 'BAT';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.bowlRole:
+                                      role = 'BOW';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    default:
+                                      role = "AR";
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                    //print('Unknown role: ${player.role}');
+                                  }
+                                } else if (initialTab == 1) {
+                                  switch (arList[index].role) {
+                                    case StringConstant.gkRole:
+                                      role = 'GK';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.midRole:
+                                      role = 'MID';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.forRole:
+                                      role = 'ST';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.defRole:
+                                      role = 'DEF';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    default:
+                                      role = "MID";
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                    //print('Unknown role: ${player.role}');
+                                  }
+                                } else if (initialTab == 2) {
+                                  switch (arList[index].role) {
+                                    case StringConstant.guardRole:
+                                      role = 'G';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.forRole:
+                                      role = 'F';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.centerRole:
+                                      role = 'C';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    default:
+                                      role = "F";
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                    //print('Unknown role: ${player.role}');
+                                  }
+                                } else if (initialTab == 3) {
+                                  switch (arList[index].role) {
+                                    case StringConstant.oFRole1:
+                                    case StringConstant.oFRole2:
+                                    case StringConstant.oFRole3:
+                                    case StringConstant.oFRole4:
+                                      role = 'OF';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.pRole:
+                                      role = 'P';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.iFRole1:
+                                    case StringConstant.iFRole2:
+                                    case StringConstant.iFRole3:
+                                    case StringConstant.iFRole4:
+                                      role = 'IF';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.cRole:
+                                      role = 'C';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    default:
+                                      role = "IF";
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                    //print('Unknown role: ${player.role}');
+                                  }
+                                } else if (initialTab == 4) {
+                                  switch (arList[index].role) {
+                                    case StringConstant.defenderRole1:
+                                    case StringConstant.defenderRole2:
+                                    case StringConstant.defenderRole3:
+                                    case StringConstant.defenderRole4:
+                                    case StringConstant.defenderRole5:
+                                      role = 'DEF';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.allRounderRole:
+                                      role = 'ALL';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    case StringConstant.riderRole:
+                                      role = 'RAI';
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                      break;
+                                    default:
+                                      role = "DEF";
+                                      if (widget
+                                              .upcomingMatchModel.team1?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team1?.teamSName ??
+                                            '';
+                                      } else if (widget
+                                              .upcomingMatchModel.team2?.teamId
+                                              .toString() ==
+                                          arList[index].teamId) {
+                                        teamname = widget.upcomingMatchModel
+                                                .team2?.teamSName ??
+                                            '';
+                                      }
+                                    //print('Unknown role: ${player.role}');
+                                  }
                                 }
-                              } else if (initialTab == 1) {
-                                switch (arList[index].role) {
-                                  case StringConstant.gkRole:
-                                    role = 'GK';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.midRole:
-                                    role = 'MID';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.forRole:
-                                    role = 'ST';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.defRole:
-                                    role = 'DEF';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  default:
-                                    role = "MID";
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                  //print('Unknown role: ${player.role}');
-                                }
-                              } else if (initialTab == 2) {
-                                switch (arList[index].role) {
-                                  case StringConstant.guardRole:
-                                    role = 'G';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.forRole:
-                                    role = 'F';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.centerRole:
-                                    role = 'C';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  default:
-                                    role = "F";
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                  //print('Unknown role: ${player.role}');
-                                }
-                              } else if (initialTab == 3) {
-                                switch (arList[index].role) {
-                                  case StringConstant.oFRole1:
-                                  case StringConstant.oFRole2:
-                                  case StringConstant.oFRole3:
-                                  case StringConstant.oFRole4:
-                                    role = 'OF';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.pRole:
-                                    role = 'P';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.iFRole1:
-                                  case StringConstant.iFRole2:
-                                  case StringConstant.iFRole3:
-                                  case StringConstant.iFRole4:
-                                    role = 'IF';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.cRole:
-                                    role = 'C';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  default:
-                                    role = "IF";
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                  //print('Unknown role: ${player.role}');
-                                }
-                              } else if (initialTab == 4) {
-                                switch (arList[index].role) {
-                                  case StringConstant.defenderRole1:
-                                  case StringConstant.defenderRole2:
-                                  case StringConstant.defenderRole3:
-                                  case StringConstant.defenderRole4:
-                                  case StringConstant.defenderRole5:
-                                    role = 'DEF';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.allRounderRole:
-                                    role = 'ALL';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  case StringConstant.riderRole:
-                                    role = 'RAI';
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                    break;
-                                  default:
-                                    role = "DEF";
-                                    if (widget.upcomingMatchModel.team1?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '';
-                                    } else if (widget
-                                            .upcomingMatchModel.team2?.teamId
-                                            .toString() ==
-                                        arList[index].teamId) {
-                                      teamname = widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '';
-                                    }
-                                  //print('Unknown role: ${player.role}');
-                                }
-                              }
 
-                              return CustomSelectCaptainCard(
-                                isGuruCaptain: arList[index].playerId ==
-                                        widget.guruCaptainId
-                                    ? true
-                                    : false,
-                                isGuruViceCaptain: arList[index].playerId ==
-                                        widget.guruViceCaptainId
-                                    ? true
-                                    : false,
-                                playerId: '${arList[index].playerId}',
-                                imageUrl: arList[index].image ??
-                                    ImagePathConstant.networkImage2,
-                                playerName: arList[index].name ?? '',
-                                points: arList[index].points ?? '',
-                                selectCaptainPr: arList[index].asCaptain ?? '',
-                                selectVicePr: arList[index].asViceCaptain ?? '',
-                                captainBtnEnable:
-                                    captainPlayerId != "" ? false : true,
-                                viceCaptainBtnEnable:
-                                    viceCaptainPlayerId != "" ? false : true,
-                                teamName: teamname,
-                                role: role,
-                                cBtnClick: (String captainId) {
-                                  context
-                                      .read<CreateTeamCubit>()
-                                      .selectCaptain(captainId);
-                                },
-                                vcBtnClick: (String vcCaptainId) {
-                                  context
-                                      .read<CreateTeamCubit>()
-                                      .selectViceCaptain(vcCaptainId);
-                                },
-                                selectedCaptainId: captainPlayerId,
-                                selectedViceCaptainId: viceCaptainPlayerId,
-                                matchId:
-                                    widget.upcomingMatchModel.matchId ?? '',
-                                infoTap: () {
-                                  callNextScreen(context, AppRoute.playerInfo,
-                                      argument: {
-                                        'player': arList[index],
-                                        'matchId':
-                                            widget.upcomingMatchModel.matchId,
-                                        'playerFullInfo': true,
-                                        'teamId': '',
-                                        'sportId': initialTab
-                                      });
-                                },
-                              );
-                            })),
+                                return CustomSelectCaptainCard(
+                                  isGuruCaptain: arList[index].playerId ==
+                                          widget.guruCaptainId
+                                      ? true
+                                      : false,
+                                  isGuruViceCaptain: arList[index].playerId ==
+                                          widget.guruViceCaptainId
+                                      ? true
+                                      : false,
+                                  playerId: '${arList[index].playerId}',
+                                  imageUrl: arList[index].image ??
+                                      ImagePathConstant.networkImage2,
+                                  playerName: arList[index].name ?? '',
+                                  points: arList[index].points ?? '',
+                                  selectCaptainPr:
+                                      arList[index].asCaptain ?? '',
+                                  selectVicePr:
+                                      arList[index].asViceCaptain ?? '',
+                                  captainBtnEnable:
+                                      captainPlayerId != "" ? false : true,
+                                  viceCaptainBtnEnable:
+                                      viceCaptainPlayerId != "" ? false : true,
+                                  teamName: teamname,
+                                  role: role,
+                                  cBtnClick: (String captainId) {
+                                    context
+                                        .read<CreateTeamCubit>()
+                                        .selectCaptain(captainId);
+                                  },
+                                  vcBtnClick: (String vcCaptainId) {
+                                    context
+                                        .read<CreateTeamCubit>()
+                                        .selectViceCaptain(vcCaptainId);
+                                  },
+                                  selectedCaptainId: captainPlayerId,
+                                  selectedViceCaptainId: viceCaptainPlayerId,
+                                  matchId:
+                                      widget.upcomingMatchModel.matchId ?? '',
+                                  infoTap: () {
+                                    callNextScreen(context, AppRoute.playerInfo,
+                                        argument: {
+                                          'player': arList[index],
+                                          'matchId':
+                                              widget.upcomingMatchModel.matchId,
+                                          'playerFullInfo': true,
+                                          'teamId': '',
+                                          'sportId': initialTab
+                                        });
+                                  },
+                                );
+                              },
+                            ),
                           ],
                         ),
                         if (state is CreateTeamApiLoading)

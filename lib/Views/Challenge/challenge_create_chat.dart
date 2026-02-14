@@ -41,9 +41,9 @@ class _ChallengeCreateChatState extends State<ChallengeCreateChat>
   ChallengeSuggestUserModel? challengeSuggestUserModel;
   ChallengeSuggestUserModel? challengeSuggestUserFilter;
   late TabController tabController;
-  List<UserData> grpMember=[];
-  List<String> selectedMemberIds=[];
-  String selectMemberId='';
+  List<UserData> grpMember = [];
+  List<String> selectedMemberIds = [];
+  String selectMemberId = '';
 
   @override
   void initState() {
@@ -69,7 +69,7 @@ class _ChallengeCreateChatState extends State<ChallengeCreateChat>
           }
           if (state is ChallengeChatSucessState) {
             challengeSuggestUserModel = state.challengeSuggestUserModel;
-            challengeSuggestUserFilter=state.challengeSuggestUserModel;
+            challengeSuggestUserFilter = state.challengeSuggestUserModel;
           }
           if (state is ChallengeFilterContact) {
             challengeSuggestUserModel = state.challengeSuggestUserModel;
@@ -77,11 +77,10 @@ class _ChallengeCreateChatState extends State<ChallengeCreateChat>
           }
           if (state is ChallengeSelectGroupMember) {
             selectMemberId = state.selectMemberId;
-            if(selectedMemberIds
-                .contains(selectMemberId)){
+            if (selectedMemberIds.contains(selectMemberId)) {
               selectedMemberIds.remove(state.selectMemberId);
               grpMember.remove(state.userData);
-            }else{
+            } else {
               selectedMemberIds.add(state.selectMemberId);
               grpMember.add(state.userData);
             }
@@ -91,8 +90,9 @@ class _ChallengeCreateChatState extends State<ChallengeCreateChat>
             pop(context);
           }
           if (state is ChallengeChatAddMemberState) {
-            showTopSnackBar(context, state.challengeJoinedUserModel.message??'', sucessToast);
-            pop(context,data: 'add');
+            showTopSnackBar(context,
+                state.challengeJoinedUserModel.message ?? '', sucessToast);
+            pop(context, data: 'add');
           }
         },
         child: BlocBuilder<ChallengeChatCubit, ChallengeChatState>(
@@ -105,14 +105,37 @@ class _ChallengeCreateChatState extends State<ChallengeCreateChat>
               appBar: PreferredSize(
                   preferredSize: const Size.fromHeight(55),
                   child: GradientAppBar(
-                    title:'',
+                    title: '',
                     titleWidget: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text( widget.from == '1' ? LocalizationService().getString('directChallenge', StringConstant.directChallenge).toUpperCase() :(widget.chatId == null)? LocalizationService().getString('createGroup', StringConstant.createGroup).toUpperCase():LocalizationService().getString('addToGroup', StringConstant.addToGroup).toUpperCase(),style: TextThemeFile.white18BoldKunnari(context),),
-                        if(widget.from == '2')...[
+                        Text(
+                          widget.from == '1'
+                              ? LocalizationService()
+                                  .getString('directChallenge',
+                                      StringConstant.directChallenge)
+                                  .toUpperCase()
+                              : (widget.chatId == null)
+                                  ? LocalizationService()
+                                      .getString('createGroup',
+                                          StringConstant.createGroup)
+                                      .toUpperCase()
+                                  : LocalizationService()
+                                      .getString('addToGroup',
+                                          StringConstant.addToGroup)
+                                      .toUpperCase(),
+                          style: TextThemeFile.white18BoldKunnari(context),
+                        ),
+                        if (widget.from == '2') ...[
                           sb(3),
-                          Text(grpMember.isEmpty?LocalizationService().getString('selectOneParticipant', StringConstant.selectOneParticipant):'${grpMember.length}/${StringConstant.challengeGroupMemberSize} Selected',style: TextThemeFile.white12MediumPoppins(context),)
+                          Text(
+                            grpMember.isEmpty
+                                ? LocalizationService().getString(
+                                    'selectOneParticipant',
+                                    StringConstant.selectOneParticipant)
+                                : '${grpMember.length}/${StringConstant.challengeGroupMemberSize} Selected',
+                            style: TextThemeFile.white12MediumPoppins(context),
+                          )
                         ]
                       ],
                     ),
@@ -128,7 +151,7 @@ class _ChallengeCreateChatState extends State<ChallengeCreateChat>
                   )),
               body: Column(
                 children: [
-                  if(widget.from=='1')...[
+                  if (widget.from == '1') ...[
                     Container(
                       decoration: BoxDecoration(
                           color: arrowBackground,
@@ -148,7 +171,9 @@ class _ChallengeCreateChatState extends State<ChallengeCreateChat>
                               controller: searchController,
                               decoration: InputDecoration(
                                   border: InputBorder.none,
-                                  hintText:LocalizationService().getString('searchOnLegend', StringConstant.searchOnLegend),
+                                  hintText: LocalizationService().getString(
+                                      'searchOnLegend',
+                                      StringConstant.searchOnLegend),
                                   contentPadding: EdgeInsets.zero),
                               onChanged: (String? val) {
                                 if (val != null && (val.isNotEmpty)) {
@@ -158,15 +183,12 @@ class _ChallengeCreateChatState extends State<ChallengeCreateChat>
                                       .searchUser(searchController.text);
                                 } else {
                                   isCancelVisible = false;
-                                  setState(() {
-
-                                  });
+                                  setState(() {});
                                 }
                               },
                               //style: TextThemeFile.black9MediumPoppins(context),
                             ),
                           ),
-
                           sbw(5),
                           if (isCancelVisible)
                             InkWell(
@@ -181,66 +203,102 @@ class _ChallengeCreateChatState extends State<ChallengeCreateChat>
                         ],
                       ),
                     ),
-                  ]else ...[
-                    AnimatedSize(duration:  const Duration(milliseconds: 300),
-                    child: grpMember.isNotEmpty?Container(
-                      alignment: Alignment.centerLeft,
-                      child: SingleChildScrollView(
-                        padding: const EdgeInsets.only(left: 16,right: 16,top: 16),
-                        scrollDirection: Axis.horizontal,
-                        child: Row(
-                          //    crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: List.generate(grpMember.length, (index){
-                            return Container(
-                              margin: const EdgeInsets.only(right: 10),
-                              width: 60,
-                              child: Column(
-                                children: [
-                                  Stack(
-                                    children: [
-                                      Container(
-                                        height: 50,width: 50,decoration:const  BoxDecoration(
-                                        shape: BoxShape.circle,
-                                      ),
-                                        child: ClipOval(
-                                          child: CachedNetworkImage(
-                                            fit: BoxFit.fill,
-                                            imageUrl: grpMember[index].profilePhoto??ImagePathConstant.networkImage2,
-                                            errorWidget: (context,url,error) => Image.network(ImagePathConstant.networkImage2),
+                  ] else ...[
+                    AnimatedSize(
+                      duration: const Duration(milliseconds: 300),
+                      child: grpMember.isNotEmpty
+                          ? Container(
+                              alignment: Alignment.centerLeft,
+                              child: SingleChildScrollView(
+                                padding: const EdgeInsets.only(
+                                    left: 16, right: 16, top: 16),
+                                scrollDirection: Axis.horizontal,
+                                child: Row(
+                                  //    crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children:
+                                      List.generate(grpMember.length, (index) {
+                                    return Container(
+                                      margin: const EdgeInsets.only(right: 10),
+                                      width: 60,
+                                      child: Column(
+                                        children: [
+                                          Stack(
+                                            children: [
+                                              Container(
+                                                height: 50,
+                                                width: 50,
+                                                decoration: const BoxDecoration(
+                                                  shape: BoxShape.circle,
+                                                ),
+                                                child: ClipOval(
+                                                  child: CachedNetworkImage(
+                                                    fit: BoxFit.fill,
+                                                    imageUrl: grpMember[index]
+                                                            .profilePhoto ??
+                                                        ImagePathConstant
+                                                            .networkImage2,
+                                                    errorWidget: (context, url,
+                                                            error) =>
+                                                        Image.network(
+                                                            ImagePathConstant
+                                                                .networkImage2),
+                                                  ),
+                                                ),
+                                              ),
+                                              Positioned(
+                                                right: 0,
+                                                child: InkWell(
+                                                  onTap: () {
+                                                    context
+                                                        .read<
+                                                            ChallengeChatCubit>()
+                                                        .selectGroupMember(
+                                                            grpMember[index]
+                                                                    .sId ??
+                                                                '',
+                                                            grpMember[index]);
+                                                  },
+                                                  child: Container(
+                                                    padding:
+                                                        const EdgeInsets.all(2),
+                                                    decoration:
+                                                        const BoxDecoration(
+                                                            shape:
+                                                                BoxShape.circle,
+                                                            color: blackBg),
+                                                    child: const Icon(
+                                                      Icons.close,
+                                                      color: white,
+                                                      size: 12,
+                                                    ),
+                                                  ),
+                                                ),
+                                              )
+                                            ],
                                           ),
-                                        ),
+                                          Text(
+                                            grpMember[index].username ?? '',
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            softWrap: true,
+                                            style: TextThemeFile
+                                                .black12NormalPoppins(context),
+                                          )
+                                        ],
                                       ),
-                                      Positioned(
-                                        right: 0,
-                                        child: InkWell(
-                                          onTap: (){
-                                            context.read<ChallengeChatCubit>().selectGroupMember(grpMember[index].sId??'',grpMember[index]);
-                                          },
-                                          child: Container(
-                                            padding: const EdgeInsets.all(2),
-                                            decoration: const BoxDecoration(
-                                                shape: BoxShape.circle,color: blackBg
-                                            ),
-                                            child: const Icon(Icons.close,color: white,size: 12,),
-                                          ),
-                                        ),
-                                      )
-                                    ],
-                                  ),
-                                  Text(grpMember[index].username??'',maxLines:1,overflow: TextOverflow.ellipsis,softWrap: true,style: TextThemeFile.black12NormalPoppins(context),)
-                                ],
+                                    );
+                                  }),
+                                ),
                               ),
-                            );
-                          }),
-                        ),
-                      ),
-                    ):const SizedBox.shrink(),)
+                            )
+                          : const SizedBox.shrink(),
+                    )
                   ],
-
                   if (!isCancelVisible)
                     Container(
-                      margin: const EdgeInsets.only(left: 16, right: 16,top: 10),
+                      margin:
+                          const EdgeInsets.only(left: 16, right: 16, top: 10),
                       height: deviceHeight(context) * 0.05,
                       width: deviceWidth(context),
                       decoration: BoxDecoration(
@@ -271,7 +329,10 @@ class _ChallengeCreateChatState extends State<ChallengeCreateChat>
                                 width: double
                                     .infinity, // Ensures full width of the tab
                                 alignment: Alignment.center,
-                                child:  Text(LocalizationService().getString('contacts', StringConstant.contacts),),
+                                child: Text(
+                                  LocalizationService().getString(
+                                      'contacts', StringConstant.contacts),
+                                ),
                               ),
                             ),
                             Tab(
@@ -279,55 +340,72 @@ class _ChallengeCreateChatState extends State<ChallengeCreateChat>
                                 width: double
                                     .infinity, // Ensures full width of the tab
                                 alignment: Alignment.center,
-                                child: Text(LocalizationService().getString('friends', StringConstant.friends)),
+                                child: Text(LocalizationService().getString(
+                                    'friends', StringConstant.friends)),
                               ),
                             ),
                           ]),
                     ),
-                  if(tabController.index==0 && widget.from=='2' && (state is! ChallengeChatLoadingState) && (state is! ChallengeChatInitial))Container(
-                    decoration: BoxDecoration(
-                        color: arrowBackground,
-                        borderRadius: BorderRadius.circular(5)),
-                    padding: const EdgeInsets.fromLTRB(5, 0, 5, 0),
-                    margin: const EdgeInsets.only(
-                        left: 16, right: 16, top: 10, bottom: 0),
-                    child: Row(
-                      children: [
-                        Icon(
-                          Icons.search,
-                          color: black.withOpacity(0.5),
-                        ),
-                        sbw(5),
-                        Expanded(
-                          child: TextFormField(
-                            controller: contactSearchController,
-                            decoration: InputDecoration(
-                                border: InputBorder.none,
-                                hintText:LocalizationService().getString('searchOnLegend', StringConstant.searchOnLegend),
-                                contentPadding: EdgeInsets.zero),
-                            onChanged: (String? val) {
-                              if (val != null && (val.isNotEmpty)) {
-                                //isCancelVisible = true;
-                                context.read<ChallengeChatCubit>().searchContacts(contactSearchController.text,challengeSuggestUserFilter??ChallengeSuggestUserModel());
-                              } else {
-                                context.read<ChallengeChatCubit>().searchContacts(contactSearchController.text,challengeSuggestUserFilter??ChallengeSuggestUserModel());
-                              }
-                            },
+                  if (tabController.index == 0 &&
+                      widget.from == '2' &&
+                      (state is! ChallengeChatLoadingState) &&
+                      (state is! ChallengeChatInitial))
+                    Container(
+                      decoration: BoxDecoration(
+                          color: arrowBackground,
+                          borderRadius: BorderRadius.circular(5)),
+                      padding: const EdgeInsets.fromLTRB(5, 0, 5, 0),
+                      margin: const EdgeInsets.only(
+                          left: 16, right: 16, top: 10, bottom: 0),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.search,
+                            color: black.withOpacity(0.5),
                           ),
-                        ),
-                        sbw(5),
-                        if (isCancelVisible)
-                          InkWell(
-                              onTap: () {
-                                searchController.text = "";
+                          sbw(5),
+                          Expanded(
+                            child: TextFormField(
+                              controller: contactSearchController,
+                              decoration: InputDecoration(
+                                  border: InputBorder.none,
+                                  hintText: LocalizationService().getString(
+                                      'searchOnLegend',
+                                      StringConstant.searchOnLegend),
+                                  contentPadding: EdgeInsets.zero),
+                              onChanged: (String? val) {
+                                if (val != null && (val.isNotEmpty)) {
+                                  //isCancelVisible = true;
+                                  context
+                                      .read<ChallengeChatCubit>()
+                                      .searchContacts(
+                                          contactSearchController.text,
+                                          challengeSuggestUserFilter ??
+                                              ChallengeSuggestUserModel());
+                                } else {
+                                  context
+                                      .read<ChallengeChatCubit>()
+                                      .searchContacts(
+                                          contactSearchController.text,
+                                          challengeSuggestUserFilter ??
+                                              ChallengeSuggestUserModel());
+                                }
                               },
-                              child: Icon(
-                                Icons.cancel_outlined,
-                                color: black.withOpacity(0.8),
-                              )),
-                      ],
+                            ),
+                          ),
+                          sbw(5),
+                          if (isCancelVisible)
+                            InkWell(
+                                onTap: () {
+                                  searchController.text = "";
+                                },
+                                child: Icon(
+                                  Icons.cancel_outlined,
+                                  color: black.withOpacity(0.8),
+                                )),
+                        ],
+                      ),
                     ),
-                  ),
                   sb(5),
                   (!isCancelVisible)
                       ? Expanded(
@@ -335,7 +413,8 @@ class _ChallengeCreateChatState extends State<ChallengeCreateChat>
                           controller: tabController,
                           children: [
                             Container(
-                              child: (state is ChallengeChatLoadingState) || (state is ChallengeChatInitial)
+                              child: (state is ChallengeChatLoadingState) ||
+                                      (state is ChallengeChatInitial)
                                   ? CustomLoaderSkeleton(
                                       padding: EdgeInsets.zero,
                                       separatorBuilderHeight: 0,
@@ -411,91 +490,111 @@ class _ChallengeCreateChatState extends State<ChallengeCreateChat>
                                   : (challengeSuggestUserModel
                                               ?.data?.isNotEmpty ??
                                           false)
-                                      ? SingleChildScrollView(
-                                          child: Column(
-                                            children: List.generate(
-                                                challengeSuggestUserModel
-                                                        ?.data?.length ??
-                                                    0, (index) {
-                                              return CustomChallengePeopleCard(
-                                                  profileImageUrl:
+                                      ? ListView.builder(
+                                          itemCount: challengeSuggestUserModel
+                                                  ?.data?.length ??
+                                              0,
+                                          itemBuilder: (context, index) {
+                                            return CustomChallengePeopleCard(
+                                              profileImageUrl:
+                                                  challengeSuggestUserModel
+                                                          ?.data?[index]
+                                                          .profilePhoto ??
+                                                      ImagePathConstant
+                                                          .networkImage2,
+                                              skillScore:
+                                                  challengeSuggestUserModel
+                                                          ?.data?[index]
+                                                          .skillScore ??
+                                                      '',
+                                              onTap: () {
+                                                if (challengeSuggestUserModel
+                                                        ?.data?[index]
+                                                        .chatExist ??
+                                                    false) {
+                                                  callNextScreenThen(context,
+                                                      AppRoute.challengeChat,
+                                                      (then) {
+                                                    pop(context);
+                                                  }, argument: {
+                                                    'challengeJoinedUser': ChallengeJoinedUser(
+                                                        sId:
+                                                            challengeSuggestUserModel
+                                                                    ?.data?[
+                                                                        index]
+                                                                    .chatId ??
+                                                                '',
+                                                        oppositeUserName:
+                                                            challengeSuggestUserModel
+                                                                    ?.data?[
+                                                                        index]
+                                                                    .username ??
+                                                                '',
+                                                        groupMembers: [])
+                                                  });
+                                                } else {
+                                                  sendMessage(
+                                                      context,
+                                                      state,
                                                       challengeSuggestUserModel
                                                               ?.data?[index]
                                                               .profilePhoto ??
                                                           ImagePathConstant
                                                               .networkImage2,
-                                                  skillScore:
-                                                      challengeSuggestUserModel
-                                                              ?.data?[index]
-                                                              .skillScore ??
-                                                          '',
-                                                onTap: () {
-                                                  if (challengeSuggestUserModel
-                                                          ?.data?[index]
-                                                          .chatExist ??
-                                                      false) {
-                                                    callNextScreenThen(context,
-                                                        AppRoute.challengeChat,
-                                                        (then) {
-                                                      pop(context);
-                                                    }, argument: {
-                                                      'challengeJoinedUser': ChallengeJoinedUser(
-                                                          sId:
-                                                              challengeSuggestUserModel
-                                                                      ?.data?[
-                                                                          index]
-                                                                      .chatId ??
-                                                                  '',
-                                                          oppositeUserName:
-                                                              challengeSuggestUserModel
-                                                                      ?.data?[
-                                                                          index]
-                                                                      .username ??
-                                                                  '',
-                                                          groupMembers: [])
-                                                    });
-                                                  } else {
-                                                    sendMessage(
-                                                        context,state,
-                                                        challengeSuggestUserModel
-                                                                ?.data?[index]
-                                                                .profilePhoto ??
-                                                            ImagePathConstant
-                                                                .networkImage2,
-                                                        challengeSuggestUserModel
-                                                                ?.data?[index]
-                                                                .username ??
-                                                            '',
-                                                        challengeSuggestUserModel
-                                                                ?.data?[index]
-                                                                .skillScore ??
-                                                            '--',
-                                                        challengeSuggestUserModel
-                                                                ?.data?[index]
-                                                                .sId ??
-                                                            '');
-                                                  }
-                                                },
-                                                userName:
                                                       challengeSuggestUserModel
                                                               ?.data?[index]
                                                               .username ??
                                                           '',
-                                                isGroupChat: widget.from=='2'?true:false,
-                                                selectMember: (String memberId) {
-                                                    context.read<ChallengeChatCubit>().selectGroupMember(memberId,challengeSuggestUserModel
-                                                        ?.data?[index]??UserData());
-                                                },
-                                                userData: challengeSuggestUserModel
-                                                  ?.data?[index]??UserData(),
-                                                checkBoxValue: selectedMemberIds.contains(challengeSuggestUserModel?.data?[index].sId??''), selectedMemberLength: selectedMemberIds.length,);
-                                            }),
-                                          ),
+                                                      challengeSuggestUserModel
+                                                              ?.data?[index]
+                                                              .skillScore ??
+                                                          '--',
+                                                      challengeSuggestUserModel
+                                                              ?.data?[index]
+                                                              .sId ??
+                                                          '');
+                                                }
+                                              },
+                                              userName:
+                                                  challengeSuggestUserModel
+                                                          ?.data?[index]
+                                                          .username ??
+                                                      '',
+                                              isGroupChat: widget.from == '2'
+                                                  ? true
+                                                  : false,
+                                              selectMember: (String memberId) {
+                                                context
+                                                    .read<ChallengeChatCubit>()
+                                                    .selectGroupMember(
+                                                        memberId,
+                                                        challengeSuggestUserModel
+                                                                    ?.data?[
+                                                                index] ??
+                                                            UserData());
+                                              },
+                                              userData:
+                                                  challengeSuggestUserModel
+                                                          ?.data?[index] ??
+                                                      UserData(),
+                                              checkBoxValue:
+                                                  selectedMemberIds.contains(
+                                                      challengeSuggestUserModel
+                                                              ?.data?[index]
+                                                              .sId ??
+                                                          ''),
+                                              selectedMemberLength:
+                                                  selectedMemberIds.length,
+                                            );
+                                          },
                                         )
-                                      : noDataFound(LocalizationService().getString('noResultFound', StringConstant.noResultFound)),
+                                      : noDataFound(LocalizationService()
+                                          .getString('noResultFound',
+                                              StringConstant.noResultFound)),
                             ),
                             Container(
-                              child: (state is ChallengeChatLoadingState) || (state is ChallengeChatInitial)
+                              child: (state is ChallengeChatLoadingState) ||
+                                      (state is ChallengeChatInitial)
                                   ? CustomLoaderSkeleton(
                                       padding: EdgeInsets.zero,
                                       separatorBuilderHeight: 0,
@@ -572,65 +671,90 @@ class _ChallengeCreateChatState extends State<ChallengeCreateChat>
                                   : (challengeSuggestUserModel
                                               ?.data?.isNotEmpty ??
                                           false)
-                                      ? SingleChildScrollView(
-                                          child: Column(
-                                            children: List.generate(0, (index) {
-                                              return CustomChallengePeopleCard(
-                                                  profileImageUrl: 
+                                      ? ListView.builder(
+                                          itemCount: 0,
+                                          itemBuilder: (context, index) {
+                                            return CustomChallengePeopleCard(
+                                              profileImageUrl:
+                                                  challengeSuggestUserModel
+                                                          ?.data?[index]
+                                                          .profilePhoto ??
+                                                      ImagePathConstant
+                                                          .networkImage2,
+                                              skillScore:
+                                                  challengeSuggestUserModel
+                                                          ?.data?[index]
+                                                          .skillScore ??
+                                                      '',
+                                              onTap: () {
+                                                if (challengeSuggestUserModel
+                                                        ?.data?[index]
+                                                        .chatExist ??
+                                                    false) {
+                                                  callNextScreenThen(context,
+                                                      AppRoute.challengeChat,
+                                                      (then) {
+                                                    pop(context);
+                                                  }, argument: {
+                                                    'challengeJoinedUser': ChallengeJoinedUser(
+                                                        sId:
+                                                            challengeSuggestUserModel
+                                                                    ?.data?[
+                                                                        index]
+                                                                    .chatId ??
+                                                                '',
+                                                        oppositeUserName:
+                                                            challengeSuggestUserModel
+                                                                    ?.data?[
+                                                                        index]
+                                                                    .username ??
+                                                                '',
+                                                        groupMembers: [])
+                                                  });
+                                                } else {
+                                                  sendMessage(
+                                                      context,
+                                                      state,
                                                       challengeSuggestUserModel
                                                               ?.data?[index]
                                                               .profilePhoto ??
                                                           ImagePathConstant
                                                               .networkImage2,
-                                                  skillScore:
-                                                      challengeSuggestUserModel
-                                                              ?.data?[index]
-                                                              .skillScore ??
-                                                          '',
-                                                  onTap: () {
-                                                    if(challengeSuggestUserModel
-                                                        ?.data?[index].chatExist??false) {
-                                                      callNextScreenThen(context, AppRoute.challengeChat,(then){
-                                                        pop(context);
-                                                      }, argument: {
-                                                        'challengeJoinedUser':ChallengeJoinedUser(sId: challengeSuggestUserModel?.data?[index].chatId??'',
-                                                            oppositeUserName: challengeSuggestUserModel?.data?[index].username??'',
-                                                            groupMembers: [])});
-                                                    }else{
-                                                    sendMessage(
-                                                        context,state,
-                                                        challengeSuggestUserModel
-                                                                ?.data?[index]
-                                                                .profilePhoto ??
-                                                            ImagePathConstant
-                                                                .networkImage2,
-                                                        challengeSuggestUserModel
-                                                                ?.data?[index]
-                                                                .username ??
-                                                            '',
-                                                        challengeSuggestUserModel
-                                                                ?.data?[index]
-                                                                .skillScore ??
-                                                            '--',
-                                                        challengeSuggestUserModel
-                                                                ?.data?[index]
-                                                                .sId ??
-                                                            '');}
-                                                  },
-                                                  userName:
                                                       challengeSuggestUserModel
                                                               ?.data?[index]
                                                               .username ??
                                                           '',
-                                                isGroupChat: false,
-                                                selectMember: (String memberId) {  },
-                                                checkBoxValue: false,
-                                                userData: challengeSuggestUserModel
-                                                  ?.data?[index]??UserData(), selectedMemberLength: selectedMemberIds.length,);
-                                            }),
-                                          ),
+                                                      challengeSuggestUserModel
+                                                              ?.data?[index]
+                                                              .skillScore ??
+                                                          '--',
+                                                      challengeSuggestUserModel
+                                                              ?.data?[index]
+                                                              .sId ??
+                                                          '');
+                                                }
+                                              },
+                                              userName:
+                                                  challengeSuggestUserModel
+                                                          ?.data?[index]
+                                                          .username ??
+                                                      '',
+                                              isGroupChat: false,
+                                              selectMember:
+                                                  (String memberId) {},
+                                              checkBoxValue: false,
+                                              userData:
+                                                  challengeSuggestUserModel
+                                                          ?.data?[index] ??
+                                                      UserData(),
+                                              selectedMemberLength:
+                                                  selectedMemberIds.length,
+                                            );
+                                          },
                                         )
-                                      : noDataFound(LocalizationService().getString('noResultFound', StringConstant.noResultFound)),
+                                      : noDataFound(LocalizationService()
+                                          .getString('noResultFound',
+                                              StringConstant.noResultFound)),
                             ),
                             //Container()
                           ],
@@ -706,90 +830,126 @@ class _ChallengeCreateChatState extends State<ChallengeCreateChat>
                                   listLength: 8)
                               : (challengeSuggestUserModel?.data?.isNotEmpty ??
                                       false)
-                                  ? SingleChildScrollView(
-                                      child: Column(
-                                        children: List.generate(
-                                            challengeSuggestUserModel
-                                                    ?.data?.length ??
-                                                0, (index) { 
-                                          return CustomChallengePeopleCard(
-                                              profileImageUrl:
+                                  ? ListView.builder(
+                                      itemCount: challengeSuggestUserModel
+                                              ?.data?.length ??
+                                          0,
+                                      itemBuilder: (context, index) {
+                                        return CustomChallengePeopleCard(
+                                          profileImageUrl:
+                                              challengeSuggestUserModel
+                                                      ?.data?[index]
+                                                      .profilePhoto ??
+                                                  ImagePathConstant
+                                                      .networkImage2,
+                                          skillScore: challengeSuggestUserModel
+                                                  ?.data?[index].skillScore ??
+                                              '',
+                                          onTap: () {
+                                            if (challengeSuggestUserModel
+                                                    ?.data?[index].chatExist ??
+                                                false) {
+                                              callNextScreenThen(context,
+                                                  AppRoute.challengeChat,
+                                                  (then) {
+                                                pop(context);
+                                              }, argument: {
+                                                'challengeJoinedUser':
+                                                    ChallengeJoinedUser(
+                                                        sId:
+                                                            challengeSuggestUserModel
+                                                                    ?.data?[
+                                                                        index]
+                                                                    .chatId ??
+                                                                '',
+                                                        oppositeUserName:
+                                                            challengeSuggestUserModel
+                                                                    ?.data?[
+                                                                        index]
+                                                                    .username ??
+                                                                '',
+                                                        groupMembers: [])
+                                              });
+                                            } else {
+                                              sendMessage(
+                                                  context,
+                                                  state,
                                                   challengeSuggestUserModel
                                                           ?.data?[index]
                                                           .profilePhoto ??
                                                       ImagePathConstant
                                                           .networkImage2,
-                                              skillScore:
-                                                  challengeSuggestUserModel
-                                                          ?.data?[index]
-                                                          .skillScore ??
-                                                      '',
-                                              onTap: () {
-                                                if(challengeSuggestUserModel
-                                                    ?.data?[index].chatExist??false) {
-                                                  callNextScreenThen(context, AppRoute.challengeChat,(then){
-                                                    pop(context);
-                                                  }, argument: {
-                                                    'challengeJoinedUser':ChallengeJoinedUser(sId: challengeSuggestUserModel?.data?[index].chatId??'',
-                                                        oppositeUserName: challengeSuggestUserModel?.data?[index].username??'',
-                                                    groupMembers: [])});
-                                                }else{
-                                                  sendMessage(
-                                                      context,state,
-                                                      challengeSuggestUserModel
-                                                          ?.data?[index]
-                                                          .profilePhoto ??
-                                                          ImagePathConstant
-                                                              .networkImage2,
-                                                      challengeSuggestUserModel
-                                                          ?.data?[index]
-                                                          .username ??
-                                                          '',
-                                                      challengeSuggestUserModel
-                                                          ?.data?[index]
-                                                          .skillScore ??
-                                                          '--',
-                                                      challengeSuggestUserModel
-                                                          ?.data?[index]
-                                                          .sId ??
-                                                          '');
-                                                }
-
-                                              },
-                                              userName:
                                                   challengeSuggestUserModel
                                                           ?.data?[index]
                                                           .username ??
                                                       '',
-                                            isGroupChat: false,
-                                            selectMember: (String memberId) {  },
-                                            userData: challengeSuggestUserModel
-                                              ?.data?[index]??UserData(),
-                                            checkBoxValue: false, selectedMemberLength: selectedMemberIds.length,);
-                                        }),
-                                      ),
+                                                  challengeSuggestUserModel
+                                                          ?.data?[index]
+                                                          .skillScore ??
+                                                      '--',
+                                                  challengeSuggestUserModel
+                                                          ?.data?[index].sId ??
+                                                      '');
+                                            }
+                                          },
+                                          userName: challengeSuggestUserModel
+                                                  ?.data?[index].username ??
+                                              '',
+                                          isGroupChat: false,
+                                          selectMember: (String memberId) {},
+                                          userData: challengeSuggestUserModel
+                                                  ?.data?[index] ??
+                                              UserData(),
+                                          checkBoxValue: false,
+                                          selectedMemberLength:
+                                              selectedMemberIds.length,
+                                        );
+                                      },
                                     )
-                                  : noDataFound(LocalizationService().getString('noResultFound', StringConstant.noResultFound)),
+                                  : noDataFound(LocalizationService().getString(
+                                      'noResultFound',
+                                      StringConstant.noResultFound)),
                         ),
-                  if(widget.from =='2')CustomButton(
-                      title:(widget.chatId == null)? LocalizationService().getString('continueButton', StringConstant.continueButton).toUpperCase():LocalizationService().getString('addToGroup', StringConstant.addToGroup).toUpperCase(),
-                      onPress: (){
-                        if(grpMember.isNotEmpty){
-                          if(widget.chatId == null){
-                            callNextScreen(context, AppRoute.challengeCreateGroup,argument: {"selectMemberIds":selectedMemberIds,"selectMembers":grpMember});
-                          }else if(widget.chatId != null){
-                            Map<String,dynamic> formData={'userIds':selectedMemberIds};
-                            context.read<ChallengeChatCubit>().addMemberInGroup(formData,widget.chatId??'');
+                  if (widget.from == '2')
+                    CustomButton(
+                        title: (widget.chatId == null)
+                            ? LocalizationService()
+                                .getString('continueButton',
+                                    StringConstant.continueButton)
+                                .toUpperCase()
+                            : LocalizationService()
+                                .getString(
+                                    'addToGroup', StringConstant.addToGroup)
+                                .toUpperCase(),
+                        onPress: () {
+                          if (grpMember.isNotEmpty) {
+                            if (widget.chatId == null) {
+                              callNextScreen(
+                                  context, AppRoute.challengeCreateGroup,
+                                  argument: {
+                                    "selectMemberIds": selectedMemberIds,
+                                    "selectMembers": grpMember
+                                  });
+                            } else if (widget.chatId != null) {
+                              Map<String, dynamic> formData = {
+                                'userIds': selectedMemberIds
+                              };
+                              context
+                                  .read<ChallengeChatCubit>()
+                                  .addMemberInGroup(
+                                      formData, widget.chatId ?? '');
+                            }
+                          } else {
+                            showTopSnackBar(
+                                context, 'Select at Least 1 Member', warnToast);
                           }
-                        }else{
-                          showTopSnackBar(context, 'Select at Least 1 Member', warnToast);
-                        }
-                      },
-                      bgColor: grpMember.isNotEmpty?green:lightGrey,
-                      borderRadius: 3,
-                      margin: const EdgeInsets.only(left: 16,right: 16,bottom: 10),
-                      padding: const EdgeInsets.only(top: 8,bottom: 8),
-                      textStyle:TextThemeFile.white16BoldPoppins(context))
+                        },
+                        bgColor: grpMember.isNotEmpty ? green : lightGrey,
+                        borderRadius: 3,
+                        margin: const EdgeInsets.only(
+                            left: 16, right: 16, bottom: 10),
+                        padding: const EdgeInsets.only(top: 8, bottom: 8),
+                        textStyle: TextThemeFile.white16BoldPoppins(context))
                 ],
               ),
             );
@@ -824,8 +984,13 @@ class _ChallengeCreateChatState extends State<ChallengeCreateChat>
     );
   }
 
-  sendMessage(BuildContext context,ChallengeChatState state, String profileImage, String userName,
-      String skillScore, String oppositeUserId) {
+  sendMessage(
+      BuildContext context,
+      ChallengeChatState state,
+      String profileImage,
+      String userName,
+      String skillScore,
+      String oppositeUserId) {
     showModalBottomSheet(
         useSafeArea: true,
         constraints: const BoxConstraints(maxWidth: double.infinity),
@@ -837,7 +1002,7 @@ class _ChallengeCreateChatState extends State<ChallengeCreateChat>
               userName: userName,
               skillScore: skillScore,
               sendTap: () {
-                if(state is! ChallengeChatLoadingState){
+                if (state is! ChallengeChatLoadingState) {
                   context
                       .read<ChallengeChatCubit>()
                       .sendChallengeRequest(oppositeUserId, 'send');

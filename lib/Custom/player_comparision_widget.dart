@@ -45,31 +45,26 @@ class PlayerComparisonWidget extends StatelessWidget {
       child: Column(
         children: [
           sb(5),
-          Text(
-              LocalizationService().getString(titleKey, titleStringConstant),
-              style: TextThemeFile.black14SemiBoldPoppinsFixed(context)
-          ),
+          Text(LocalizationService().getString(titleKey, titleStringConstant),
+              style: TextThemeFile.black14SemiBoldPoppinsFixed(context)),
           sb(5),
           RichText(
-              text: TextSpan(
-                  children: [
-                    TextSpan(
-                      text: message1Key ?? "",
-                      style: TextThemeFile.activeText12MediumPoppins(context),
-                    ),
-                    TextSpan(
-                      text: " $message2Key ",
-                      style: compareData?.flagCode == "red"
-                          ? TextThemeFile.textRed14Bold(context)
-                          : TextThemeFile.green14BoldPoppins(context),
-                    ),
-                    TextSpan(
-                      text: message3Key,
-                      style: TextThemeFile.activeText12MediumPoppins(context),
-                    ),
-                  ]
-              )
-          ),
+              text: TextSpan(children: [
+            TextSpan(
+              text: message1Key ?? "",
+              style: TextThemeFile.activeText12MediumPoppins(context),
+            ),
+            TextSpan(
+              text: " $message2Key ",
+              style: compareData?.flagCode == "red"
+                  ? TextThemeFile.textRed14Bold(context)
+                  : TextThemeFile.green14BoldPoppins(context),
+            ),
+            TextSpan(
+              text: message3Key,
+              style: TextThemeFile.activeText12MediumPoppins(context),
+            ),
+          ])),
           sb(15),
           Padding(
             padding: const EdgeInsets.all(12.0),
@@ -78,19 +73,13 @@ class PlayerComparisonWidget extends StatelessWidget {
                 children: [
                   Expanded(
                       child: _buildPlayerColumn(
-                          context,
-                          compareData?.currentUser ?? [],
-                          isCurrentUser: true
-                      )
-                  ),
+                          context, compareData?.currentUser ?? [],
+                          isCurrentUser: true)),
                   verticalDividerWithColor(activeText.withOpacity(.2)),
                   Expanded(
                       child: _buildPlayerColumn(
-                          context,
-                          compareData?.comparedUser ?? [],
-                          isCurrentUser: false
-                      )
-                  ),
+                          context, compareData?.comparedUser ?? [],
+                          isCurrentUser: false)),
                 ],
               ),
             ),
@@ -100,9 +89,13 @@ class PlayerComparisonWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildPlayerColumn(BuildContext context, List players, {bool isCurrentUser = true}) {
-    return Column(
-      children: List.generate(players.length, (index) {
+  Widget _buildPlayerColumn(BuildContext context, List players,
+      {bool isCurrentUser = true}) {
+    return ListView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemCount: players.length,
+      itemBuilder: (context, index) {
         final player = players[index];
         return Column(
           children: [
@@ -111,8 +104,7 @@ class PlayerComparisonWidget extends StatelessWidget {
                   bottom: 5.0,
                   right: isCurrentUser ? 8 : 0,
                   left: !isCurrentUser ? 8 : 0,
-                  top: 5
-              ),
+                  top: 5),
               child: Row(
                 mainAxisAlignment: isCurrentUser
                     ? MainAxisAlignment.start
@@ -125,21 +117,15 @@ class PlayerComparisonWidget extends StatelessWidget {
             divider()
           ],
         );
-      }),
+      },
     );
   }
 
-  List<Widget> _buildCurrentUserPlayerRow(BuildContext context, dynamic player, int index) {
+  List<Widget> _buildCurrentUserPlayerRow(
+      BuildContext context, dynamic player, int index) {
     return [
-      _buildPlayerAvatar(
-          context,
-          player,
-          onTap: () => _navigateToPlayerInfo(
-              context,
-              player,
-              teamId: teamId
-          )
-      ),
+      _buildPlayerAvatar(context, player,
+          onTap: () => _navigateToPlayerInfo(context, player, teamId: teamId)),
       sbw(5),
       Expanded(
         child: Column(
@@ -164,7 +150,8 @@ class PlayerComparisonWidget extends StatelessWidget {
     ];
   }
 
-  List<Widget> _buildComparedUserPlayerRow(BuildContext context, dynamic player, int index) {
+  List<Widget> _buildComparedUserPlayerRow(
+      BuildContext context, dynamic player, int index) {
     return [
       _buildPlayerPoints(context, player),
       Expanded(
@@ -189,70 +176,62 @@ class PlayerComparisonWidget extends StatelessWidget {
         ),
       ),
       sbw(5),
-      _buildPlayerAvatar(
-          context,
-          player,
-          onTap: () => _navigateToPlayerInfo(
-              context,
-              player,
-              teamId: compareTeamId
-          ),
-          isReversed: true
-      )
+      _buildPlayerAvatar(context, player,
+          onTap: () =>
+              _navigateToPlayerInfo(context, player, teamId: compareTeamId),
+          isReversed: true)
     ];
   }
 
-  Widget _buildPlayerAvatar(BuildContext context, dynamic player, {Function()? onTap, bool isReversed = false}) {
-    final isSpecialPlayer = player.isUserCaptain == true || player.isUserViceCaptain == true;
+  Widget _buildPlayerAvatar(BuildContext context, dynamic player,
+      {Function()? onTap, bool isReversed = false}) {
+    final isSpecialPlayer =
+        player.isUserCaptain == true || player.isUserViceCaptain == true;
 
     return GestureDetector(
       onTap: onTap,
       child: isSpecialPlayer
           ? Stack(
-        clipBehavior: Clip.none,
-        children: [
-          CircleAvatar(
+              clipBehavior: Clip.none,
+              children: [
+                CircleAvatar(
+                    radius: 22,
+                    backgroundColor: activeText.withOpacity(.1),
+                    backgroundImage: NetworkImage(
+                        player.image ?? ImagePathConstant.networkImage2)),
+                Positioned(
+                  left: isReversed ? null : -3,
+                  right: isReversed ? -3 : null,
+                  top: -3,
+                  child: Container(
+                    height: 20,
+                    width: 20,
+                    padding: const EdgeInsets.all(3),
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(16),
+                        color: mainColor),
+                    child: Center(
+                      child: Text(
+                        player.isUserCaptain == true ? "C" : "VC",
+                        style: TextThemeFile.white8MediumPoppins(context),
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                  ),
+                )
+              ],
+            )
+          : CircleAvatar(
               radius: 22,
               backgroundColor: activeText.withOpacity(.1),
               backgroundImage: NetworkImage(
-                  player.image ?? ImagePathConstant.networkImage2
-              )
-          ),
-          Positioned(
-            left: isReversed ? null : -3,
-            right: isReversed ? -3 : null,
-            top: -3,
-            child: Container(
-              height: 20,
-              width: 20,
-              padding: const EdgeInsets.all(3),
-              decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16),
-                  color: mainColor
-              ),
-              child: Center(
-                child: Text(
-                  player.isUserCaptain == true ? "C" : "VC",
-                  style: TextThemeFile.white8MediumPoppins(context),
-                  textAlign: TextAlign.center,
-                ),
-              ),
-            ),
-          )
-        ],
-      )
-          : CircleAvatar(
-          radius: 22,
-          backgroundColor: activeText.withOpacity(.1),
-          backgroundImage: NetworkImage(
-              player.image ?? ImagePathConstant.networkImage2
-          )
-      ),
+                  player.image ?? ImagePathConstant.networkImage2)),
     );
   }
 
   Widget _buildPlayerPoints(BuildContext context, dynamic player) {
-    final isSpecialPlayer = player.isUserCaptain == true || player.isUserViceCaptain == true;
+    final isSpecialPlayer =
+        player.isUserCaptain == true || player.isUserViceCaptain == true;
 
     if (!isSpecialPlayer) {
       return Text(
@@ -286,17 +265,14 @@ class PlayerComparisonWidget extends StatelessWidget {
     );
   }
 
-  void _navigateToPlayerInfo(BuildContext context, dynamic player, {required String teamId}) {
-    callNextScreen(
-        context,
-        AppRoute.playerInfo,
-        argument: {
-          'player': player,
-          'matchId': matchId,
-          'playerFullInfo': false,
-          'teamId': teamId,
-          'sportId': (sportId - 1)
-        }
-    );
+  void _navigateToPlayerInfo(BuildContext context, dynamic player,
+      {required String teamId}) {
+    callNextScreen(context, AppRoute.playerInfo, argument: {
+      'player': player,
+      'matchId': matchId,
+      'playerFullInfo': false,
+      'teamId': teamId,
+      'sportId': (sportId - 1)
+    });
   }
 }

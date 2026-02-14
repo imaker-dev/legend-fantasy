@@ -11,13 +11,18 @@ class WinningView extends StatefulWidget {
   final List<PrizePool> prizePool;
   final List<PrizePool> flexPool;
   final bool isFlexible;
-  const WinningView({super.key, required this.prizePool, required this.flexPool, required this.isFlexible});
+  const WinningView(
+      {super.key,
+      required this.prizePool,
+      required this.flexPool,
+      required this.isFlexible});
 
   @override
   State<WinningView> createState() => _WinningViewState();
 }
 
-class _WinningViewState extends State<WinningView> with SingleTickerProviderStateMixin {
+class _WinningViewState extends State<WinningView>
+    with SingleTickerProviderStateMixin {
   late TabController tabController;
 
   @override
@@ -27,19 +32,16 @@ class _WinningViewState extends State<WinningView> with SingleTickerProviderStat
     tabController = TabController(vsync: this, length: 2);
   }
 
-
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        if(widget.isFlexible)...[
+        if (widget.isFlexible) ...[
           Container(
             padding: const EdgeInsets.all(5),
-            margin: const EdgeInsets.only(left: 16,right: 16,top: 16),
+            margin: const EdgeInsets.only(left: 16, right: 16, top: 16),
             decoration: BoxDecoration(
-              color: arrowBackground,
-              borderRadius: BorderRadius.circular(5)
-            ),
+                color: arrowBackground, borderRadius: BorderRadius.circular(5)),
             child: TabBar(
               controller: tabController,
               dividerHeight: 0,
@@ -63,7 +65,8 @@ class _WinningViewState extends State<WinningView> with SingleTickerProviderStat
                   child: Container(
                     width: double.infinity, // Ensures full width of the tab
                     alignment: Alignment.center,
-                    child:  Text(LocalizationService().getString('maxFill', StringConstant.maxFill)),
+                    child: Text(LocalizationService()
+                        .getString('maxFill', StringConstant.maxFill)),
                   ),
                 ),
                 Tab(
@@ -71,65 +74,74 @@ class _WinningViewState extends State<WinningView> with SingleTickerProviderStat
                   child: Container(
                     width: double.infinity, // Ensures full width of the tab
                     alignment: Alignment.center,
-                    child: Text(LocalizationService().getString('currentFill', StringConstant.currentFill)),
+                    child: Text(LocalizationService()
+                        .getString('currentFill', StringConstant.currentFill)),
                   ),
                 ),
               ],
             ),
           ),
           sb(15),
-          Expanded(child: TabBarView(
+          Expanded(
+              child: TabBarView(
             controller: tabController,
             children: [
-              SingleChildScrollView(
-                child: Container(
-                  margin: const EdgeInsets.only(bottom: 20),
-                  child:  Column(
-                    children:List.generate(widget.prizePool.length, (index){
-                      return CustomWinningRankCard(winningAmount: formatToIndianCurrency(widget.prizePool[index].amountPerParticipant??0), bgColor: (index%2 ==0)?fieldBoxBg:white, rankNo: '#${widget.prizePool[index].range??''}');
-                    }),
-                  ),
-                ),
+              ListView.builder(
+                padding: const EdgeInsets.only(bottom: 20),
+                itemCount: widget.prizePool.length,
+                itemBuilder: (context, index) {
+                  return CustomWinningRankCard(
+                      winningAmount: formatToIndianCurrency(
+                          widget.prizePool[index].amountPerParticipant ?? 0),
+                      bgColor: (index % 2 == 0) ? fieldBoxBg : white,
+                      rankNo: '#${widget.prizePool[index].range ?? ''}');
+                },
               ),
-              SingleChildScrollView(
-                child: widget.flexPool.isNotEmpty?Container(
-                  margin: const EdgeInsets.only(bottom: 20),
-                  child:  Column(
-                    children:List.generate(widget.flexPool.length, (index){
-                      return CustomWinningRankCard(winningAmount: formatToIndianCurrency(widget.flexPool[index].amountPerParticipant??0), bgColor: (index%2 ==0)?fieldBoxBg:white, rankNo: '#${widget.flexPool[index].range??''}');
-                    }),
-                  ),
-                )
-                    : Container(
-                  margin: const EdgeInsets.only(top: 15),
-                  padding: const EdgeInsets.all(7),
-                  decoration: BoxDecoration(
-                    color: arrowBackground
-                  ),
-                  child: Text('Next Winner will be added when 2 spots fill.',textAlign: TextAlign.center,style: TextThemeFile.black13Poppins(context),),
-                ),
-              )
+              widget.flexPool.isNotEmpty
+                  ? ListView.builder(
+                      padding: const EdgeInsets.only(bottom: 20),
+                      itemCount: widget.flexPool.length,
+                      itemBuilder: (context, index) {
+                        return CustomWinningRankCard(
+                            winningAmount: formatToIndianCurrency(
+                                widget.flexPool[index].amountPerParticipant ??
+                                    0),
+                            bgColor: (index % 2 == 0) ? fieldBoxBg : white,
+                            rankNo: '#${widget.flexPool[index].range ?? ''}');
+                      },
+                    )
+                  : Container(
+                      margin: const EdgeInsets.only(top: 15),
+                      padding: const EdgeInsets.all(7),
+                      decoration: BoxDecoration(color: arrowBackground),
+                      child: Text(
+                        'Next Winner will be added when 2 spots fill.',
+                        textAlign: TextAlign.center,
+                        style: TextThemeFile.black13Poppins(context),
+                      ),
+                    ),
             ],
           ))
-
-        ]else...[
+        ] else ...[
           Container(
             alignment: Alignment.centerLeft,
             margin: const EdgeInsets.only(left: 16, right: 16, top: 16),
-            child: Text( LocalizationService().getString('beTheFirstContest',StringConstant.beTheFirstContest),
-                style:TextThemeFile.activeText14MediumPoppins(context)
-            ),
+            child: Text(
+                LocalizationService().getString(
+                    'beTheFirstContest', StringConstant.beTheFirstContest),
+                style: TextThemeFile.activeText14MediumPoppins(context)),
           ),
-          Expanded( 
-            child: SingleChildScrollView(
-              child: Container(
-                margin: const EdgeInsets.only(bottom: 20),
-                child:  Column(
-                  children:List.generate(widget.prizePool.length, (index){
-                    return CustomWinningRankCard(winningAmount: formatToIndianCurrency(widget.prizePool[index].amountPerParticipant??0), bgColor: (index%2 ==0)?fieldBoxBg:white, rankNo: '#${widget.prizePool[index].range??''}');
-                  }),
-                ),
-              ),
+          Expanded(
+            child: ListView.builder(
+              padding: const EdgeInsets.only(bottom: 20),
+              itemCount: widget.prizePool.length,
+              itemBuilder: (context, index) {
+                return CustomWinningRankCard(
+                    winningAmount: formatToIndianCurrency(
+                        widget.prizePool[index].amountPerParticipant ?? 0),
+                    bgColor: (index % 2 == 0) ? fieldBoxBg : white,
+                    rankNo: '#${widget.prizePool[index].range ?? ''}');
+              },
             ),
           )
         ]

@@ -21,6 +21,7 @@ import 'package:fantasy_app/Views/Contest/contest_tab_view.dart';
 import 'package:fantasy_app/all_repo/contest_repo/my_team_repo.dart';
 import 'package:fantasy_app/bloc_files/contest_bloc/myteam_bloc/myteam_cubit.dart';
 import 'package:fantasy_app/main.dart';
+
 //ignore: must_be_immutable
 class SelectTeamView extends StatelessWidget {
   final UpcomingMatchData upcomingMatchData;
@@ -54,9 +55,11 @@ class SelectTeamView extends StatelessWidget {
                 .getMyTeam(upcomingMatchData.matchId ?? '');
           }
           if (state is MyteamSucess) {
-            state.teamModel.data?.sort((a,b){
-              bool aHasContest = a.contestId?.contains(contestData.sId)??false;
-              bool bHasContest = b.contestId?.contains(contestData.sId)??false;
+            state.teamModel.data?.sort((a, b) {
+              bool aHasContest =
+                  a.contestId?.contains(contestData.sId) ?? false;
+              bool bHasContest =
+                  b.contestId?.contains(contestData.sId) ?? false;
               if (aHasContest && !bHasContest) {
                 return 1; // Move 'a' to the bottom
               } else if (!aHasContest && bHasContest) {
@@ -64,7 +67,6 @@ class SelectTeamView extends StatelessWidget {
               } else {
                 return 0; // No change
               }
-
             });
             teamModel = state.teamModel;
             for (TeamData team in teamModel?.data ?? []) {
@@ -342,10 +344,9 @@ class SelectTeamView extends StatelessWidget {
                             ),
                           ),
                           Expanded(
-                              child: SingleChildScrollView(
-                            child: Column(
-                                children: List.generate(
-                                    teamModel?.data?.length ?? 0, (index) {
+                              child: ListView.builder(
+                            itemCount: teamModel?.data?.length ?? 0,
+                            itemBuilder: (context, index) {
                               List<Players> allPlayers =
                                   teamModel?.data?[index].players ?? [];
                               List<Players> wkList = [];
@@ -447,8 +448,7 @@ class SelectTeamView extends StatelessWidget {
                                       allrounderList.add(player);
                                     //print('Unknown role: ${player.role}');
                                   }
-                                }
-                                else if (initialTab == 1) {
+                                } else if (initialTab == 1) {
                                   switch (player.role) {
                                     case StringConstant.gkRole:
                                       if (player.teamId ==
@@ -531,8 +531,7 @@ class SelectTeamView extends StatelessWidget {
                                       allrounderList.add(player);
                                     //print('Unknown role: ${player.role}');
                                   }
-                                }
-                                else if (initialTab == 2) {
+                                } else if (initialTab == 2) {
                                   switch (player.role) {
                                     case StringConstant.guardRole:
                                       if (player.teamId ==
@@ -599,8 +598,7 @@ class SelectTeamView extends StatelessWidget {
                                       allrounderList.add(player);
                                     //print('Unknown role: ${player.role}');
                                   }
-                                }
-                                else if (initialTab == 3) {
+                                } else if (initialTab == 3) {
                                   switch (player.role) {
                                     case StringConstant.oFRole1:
                                     case StringConstant.oFRole2:
@@ -689,8 +687,7 @@ class SelectTeamView extends StatelessWidget {
                                       batsmanList.add(player);
                                     //print('Unknown role: ${player.role}');
                                   }
-                                }
-                                else if (initialTab == 4) {
+                                } else if (initialTab == 4) {
                                   switch (player.role) {
                                     case StringConstant.defenderRole1:
                                     case StringConstant.defenderRole2:
@@ -854,7 +851,7 @@ class SelectTeamView extends StatelessWidget {
                                   );
                                 },
                               );
-                            })),
+                            },
                           )),
                           Container(
                             padding: const EdgeInsets.fromLTRB(13, 8, 13, 8),
@@ -895,7 +892,8 @@ class SelectTeamView extends StatelessWidget {
                                           : TextThemeFile.white14Bold(context),
                                     ),
                                     onPress: () async {
-                                      if (selectedTeamList.isNotEmpty && state is! MyteamLoading) {
+                                      if (selectedTeamList.isNotEmpty &&
+                                          state is! MyteamLoading) {
                                         // String? balance =
                                         //     await AppPreference.getString(
                                         //         StringConstant.balance);
@@ -939,7 +937,6 @@ class SelectTeamView extends StatelessWidget {
                                                   (Route<dynamic> route) =>
                                                       route.isFirst);
                                         }
-
                                       }
                                     },
                                     bgColor: selectedTeamList.isEmpty

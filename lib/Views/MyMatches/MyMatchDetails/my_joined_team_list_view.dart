@@ -192,630 +192,621 @@ class _MyJoinedTeamListViewState extends State<MyJoinedTeamListView> {
                         child: Column(
                           children: [
                             Expanded(
-                              child: SingleChildScrollView(
-                                child: Column(
-                                  children: List.generate(
-                                      teamModel?.data?.length ?? 0, (index) {
-                                    List<Players> allPlayers =
-                                        teamModel?.data?[index].players ?? [];
-                                    List<Players> wkList = [];
-                                    List<Players> allRounderList = [];
-                                    List<Players> batsmanList = [];
-                                    List<Players> bowlingList = [];
-                                    int team1PlayerCount = 0;
-                                    int team2PlayerCount = 0;
-                                    double creditCount = 100;
-                                    for (var player in allPlayers) {
-                                      double playerCredit = double.parse(
-                                          player.credits.toString());
-                                      if (initialTab == 0) {
-                                        switch (player.role) {
-                                          case StringConstant.wkRole:
-                                            if (player.teamId ==
-                                                widget.upcomingMatchModel.team1
-                                                    ?.teamId
-                                                    .toString()) {
-                                              team1PlayerCount++;
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                            } else if (player.teamId ==
-                                                widget.upcomingMatchModel.team2
-                                                    ?.teamId
-                                                    .toString()) {
-                                              team2PlayerCount++;
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                            }
-                                            wkList.add(player);
-                                            break;
-                                          case StringConstant.allRole:
-                                            if (player.teamId ==
-                                                widget.upcomingMatchModel.team1
-                                                    ?.teamId
-                                                    .toString()) {
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                              team1PlayerCount++;
-                                            } else if (player.teamId ==
-                                                widget.upcomingMatchModel.team2
-                                                    ?.teamId
-                                                    .toString()) {
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                              team2PlayerCount++;
-                                            }
-                                            allRounderList.add(player);
-                                            break;
-                                          case StringConstant.batRole:
-                                            if (player.teamId ==
-                                                widget.upcomingMatchModel.team1
-                                                    ?.teamId
-                                                    .toString()) {
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                              team1PlayerCount++;
-                                            } else if (player.teamId ==
-                                                widget.upcomingMatchModel.team2
-                                                    ?.teamId
-                                                    .toString()) {
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                              team2PlayerCount++;
-                                            }
-                                            batsmanList.add(player);
-                                            break;
-                                          case StringConstant.bowlRole:
-                                            if (player.teamId ==
-                                                widget.upcomingMatchModel.team1
-                                                    ?.teamId
-                                                    .toString()) {
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                              team1PlayerCount++;
-                                            } else if (player.teamId ==
-                                                widget.upcomingMatchModel.team2
-                                                    ?.teamId
-                                                    .toString()) {
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                              team2PlayerCount++;
-                                            }
-                                            bowlingList.add(player);
-                                            break;
-                                          default:
-                                            if (player.teamId ==
-                                                widget.upcomingMatchModel.team1
-                                                    ?.teamId
-                                                    .toString()) {
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                              team1PlayerCount++;
-                                            } else if (player.teamId ==
-                                                widget.upcomingMatchModel.team2
-                                                    ?.teamId
-                                                    .toString()) {
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                              team2PlayerCount++;
-                                            }
-                                            allRounderList.add(player);
-                                          //print('Unknown role: ${player.role}');
-                                        }
-                                      } else if (initialTab == 1) {
-                                        switch (player.role) {
-                                          case StringConstant.gkRole:
-                                            if (player.teamId ==
-                                                widget.upcomingMatchModel.team1
-                                                    ?.teamId
-                                                    .toString()) {
-                                              team1PlayerCount++;
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                            } else if (player.teamId ==
-                                                widget.upcomingMatchModel.team2
-                                                    ?.teamId
-                                                    .toString()) {
-                                              team2PlayerCount++;
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                            }
-                                            wkList.add(player);
-                                            break;
-                                          case StringConstant.midRole:
-                                            if (player.teamId ==
-                                                widget.upcomingMatchModel.team1
-                                                    ?.teamId
-                                                    .toString()) {
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                              team1PlayerCount++;
-                                            } else if (player.teamId ==
-                                                widget.upcomingMatchModel.team2
-                                                    ?.teamId
-                                                    .toString()) {
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                              team2PlayerCount++;
-                                            }
-                                            allRounderList.add(player);
-                                            break;
-                                          case StringConstant.forRole:
-                                            if (player.teamId ==
-                                                widget.upcomingMatchModel.team1
-                                                    ?.teamId
-                                                    .toString()) {
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                              team1PlayerCount++;
-                                            } else if (player.teamId ==
-                                                widget.upcomingMatchModel.team2
-                                                    ?.teamId
-                                                    .toString()) {
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                              team2PlayerCount++;
-                                            }
-                                            batsmanList.add(player);
-                                            break;
-                                          case StringConstant.defRole:
-                                            if (player.teamId ==
-                                                widget.upcomingMatchModel.team1
-                                                    ?.teamId
-                                                    .toString()) {
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                              team1PlayerCount++;
-                                            } else if (player.teamId ==
-                                                widget.upcomingMatchModel.team2
-                                                    ?.teamId
-                                                    .toString()) {
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                              team2PlayerCount++;
-                                            }
-                                            bowlingList.add(player);
-                                            break;
-                                          default:
-                                            if (player.teamId ==
-                                                widget.upcomingMatchModel.team1
-                                                    ?.teamId
-                                                    .toString()) {
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                              team1PlayerCount++;
-                                            } else if (player.teamId ==
-                                                widget.upcomingMatchModel.team2
-                                                    ?.teamId
-                                                    .toString()) {
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                              team2PlayerCount++;
-                                            }
-                                            allRounderList.add(player);
-                                          //print('Unknown role: ${player.role}');
-                                        }
-                                      } else if (initialTab == 2) {
-                                        switch (player.role) {
-                                          case StringConstant.guardRole:
-                                            if (player.teamId ==
-                                                widget.upcomingMatchModel.team1
-                                                    ?.teamId
-                                                    .toString()) {
-                                              team1PlayerCount++;
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                            } else if (player.teamId ==
-                                                widget.upcomingMatchModel.team2
-                                                    ?.teamId
-                                                    .toString()) {
-                                              team2PlayerCount++;
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                            }
-                                            wkList.add(player);
-                                            break;
-                                          case StringConstant.forRole:
-                                            if (player.teamId ==
-                                                widget.upcomingMatchModel.team1
-                                                    ?.teamId
-                                                    .toString()) {
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                              team1PlayerCount++;
-                                            } else if (player.teamId ==
-                                                widget.upcomingMatchModel.team2
-                                                    ?.teamId
-                                                    .toString()) {
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                              team2PlayerCount++;
-                                            }
-                                            allRounderList.add(player);
-                                            break;
-                                          case StringConstant.centerRole:
-                                            if (player.teamId ==
-                                                widget.upcomingMatchModel.team1
-                                                    ?.teamId
-                                                    .toString()) {
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                              team1PlayerCount++;
-                                            } else if (player.teamId ==
-                                                widget.upcomingMatchModel.team2
-                                                    ?.teamId
-                                                    .toString()) {
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                              team2PlayerCount++;
-                                            }
-                                            batsmanList.add(player);
-                                            break;
-                                          default:
-                                            if (player.teamId ==
-                                                widget.upcomingMatchModel.team1
-                                                    ?.teamId
-                                                    .toString()) {
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                              team1PlayerCount++;
-                                            } else if (player.teamId ==
-                                                widget.upcomingMatchModel.team2
-                                                    ?.teamId
-                                                    .toString()) {
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                              team2PlayerCount++;
-                                            }
-                                            allRounderList.add(player);
-                                          //print('Unknown role: ${player.role}');
-                                        }
-                                      } else if (initialTab == 3) {
-                                        switch (player.role) {
-                                          case StringConstant.oFRole1:
-                                          case StringConstant.oFRole2:
-                                          case StringConstant.oFRole3:
-                                          case StringConstant.oFRole4:
-                                            if (player.teamId ==
-                                                widget.upcomingMatchModel.team1
-                                                    ?.teamId
-                                                    .toString()) {
-                                              team1PlayerCount++;
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                            } else if (player.teamId ==
-                                                widget.upcomingMatchModel.team2
-                                                    ?.teamId
-                                                    .toString()) {
-                                              team2PlayerCount++;
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                            }
-                                            wkList.add(player);
-                                            break;
-                                          case StringConstant.pRole:
-                                            if (player.teamId ==
-                                                widget.upcomingMatchModel.team1
-                                                    ?.teamId
-                                                    .toString()) {
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                              team1PlayerCount++;
-                                            } else if (player.teamId ==
-                                                widget.upcomingMatchModel.team2
-                                                    ?.teamId
-                                                    .toString()) {
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                              team2PlayerCount++;
-                                            }
-                                            allRounderList.add(player);
-                                            break;
+                              child: ListView.builder(
+                                itemCount: teamModel?.data?.length ?? 0,
+                                itemBuilder: (context, index) {
+                                  List<Players> allPlayers =
+                                      teamModel?.data?[index].players ?? [];
+                                  List<Players> wkList = [];
+                                  List<Players> allRounderList = [];
+                                  List<Players> batsmanList = [];
+                                  List<Players> bowlingList = [];
+                                  int team1PlayerCount = 0;
+                                  int team2PlayerCount = 0;
+                                  double creditCount = 100;
+                                  for (var player in allPlayers) {
+                                    double playerCredit =
+                                        double.parse(player.credits.toString());
+                                    if (initialTab == 0) {
+                                      switch (player.role) {
+                                        case StringConstant.wkRole:
+                                          if (player.teamId ==
+                                              widget.upcomingMatchModel.team1
+                                                  ?.teamId
+                                                  .toString()) {
+                                            team1PlayerCount++;
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                          } else if (player.teamId ==
+                                              widget.upcomingMatchModel.team2
+                                                  ?.teamId
+                                                  .toString()) {
+                                            team2PlayerCount++;
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                          }
+                                          wkList.add(player);
+                                          break;
+                                        case StringConstant.allRole:
+                                          if (player.teamId ==
+                                              widget.upcomingMatchModel.team1
+                                                  ?.teamId
+                                                  .toString()) {
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                            team1PlayerCount++;
+                                          } else if (player.teamId ==
+                                              widget.upcomingMatchModel.team2
+                                                  ?.teamId
+                                                  .toString()) {
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                            team2PlayerCount++;
+                                          }
+                                          allRounderList.add(player);
+                                          break;
+                                        case StringConstant.batRole:
+                                          if (player.teamId ==
+                                              widget.upcomingMatchModel.team1
+                                                  ?.teamId
+                                                  .toString()) {
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                            team1PlayerCount++;
+                                          } else if (player.teamId ==
+                                              widget.upcomingMatchModel.team2
+                                                  ?.teamId
+                                                  .toString()) {
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                            team2PlayerCount++;
+                                          }
+                                          batsmanList.add(player);
+                                          break;
+                                        case StringConstant.bowlRole:
+                                          if (player.teamId ==
+                                              widget.upcomingMatchModel.team1
+                                                  ?.teamId
+                                                  .toString()) {
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                            team1PlayerCount++;
+                                          } else if (player.teamId ==
+                                              widget.upcomingMatchModel.team2
+                                                  ?.teamId
+                                                  .toString()) {
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                            team2PlayerCount++;
+                                          }
+                                          bowlingList.add(player);
+                                          break;
+                                        default:
+                                          if (player.teamId ==
+                                              widget.upcomingMatchModel.team1
+                                                  ?.teamId
+                                                  .toString()) {
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                            team1PlayerCount++;
+                                          } else if (player.teamId ==
+                                              widget.upcomingMatchModel.team2
+                                                  ?.teamId
+                                                  .toString()) {
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                            team2PlayerCount++;
+                                          }
+                                          allRounderList.add(player);
+                                        //print('Unknown role: ${player.role}');
+                                      }
+                                    } else if (initialTab == 1) {
+                                      switch (player.role) {
+                                        case StringConstant.gkRole:
+                                          if (player.teamId ==
+                                              widget.upcomingMatchModel.team1
+                                                  ?.teamId
+                                                  .toString()) {
+                                            team1PlayerCount++;
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                          } else if (player.teamId ==
+                                              widget.upcomingMatchModel.team2
+                                                  ?.teamId
+                                                  .toString()) {
+                                            team2PlayerCount++;
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                          }
+                                          wkList.add(player);
+                                          break;
+                                        case StringConstant.midRole:
+                                          if (player.teamId ==
+                                              widget.upcomingMatchModel.team1
+                                                  ?.teamId
+                                                  .toString()) {
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                            team1PlayerCount++;
+                                          } else if (player.teamId ==
+                                              widget.upcomingMatchModel.team2
+                                                  ?.teamId
+                                                  .toString()) {
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                            team2PlayerCount++;
+                                          }
+                                          allRounderList.add(player);
+                                          break;
+                                        case StringConstant.forRole:
+                                          if (player.teamId ==
+                                              widget.upcomingMatchModel.team1
+                                                  ?.teamId
+                                                  .toString()) {
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                            team1PlayerCount++;
+                                          } else if (player.teamId ==
+                                              widget.upcomingMatchModel.team2
+                                                  ?.teamId
+                                                  .toString()) {
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                            team2PlayerCount++;
+                                          }
+                                          batsmanList.add(player);
+                                          break;
+                                        case StringConstant.defRole:
+                                          if (player.teamId ==
+                                              widget.upcomingMatchModel.team1
+                                                  ?.teamId
+                                                  .toString()) {
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                            team1PlayerCount++;
+                                          } else if (player.teamId ==
+                                              widget.upcomingMatchModel.team2
+                                                  ?.teamId
+                                                  .toString()) {
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                            team2PlayerCount++;
+                                          }
+                                          bowlingList.add(player);
+                                          break;
+                                        default:
+                                          if (player.teamId ==
+                                              widget.upcomingMatchModel.team1
+                                                  ?.teamId
+                                                  .toString()) {
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                            team1PlayerCount++;
+                                          } else if (player.teamId ==
+                                              widget.upcomingMatchModel.team2
+                                                  ?.teamId
+                                                  .toString()) {
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                            team2PlayerCount++;
+                                          }
+                                          allRounderList.add(player);
+                                        //print('Unknown role: ${player.role}');
+                                      }
+                                    } else if (initialTab == 2) {
+                                      switch (player.role) {
+                                        case StringConstant.guardRole:
+                                          if (player.teamId ==
+                                              widget.upcomingMatchModel.team1
+                                                  ?.teamId
+                                                  .toString()) {
+                                            team1PlayerCount++;
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                          } else if (player.teamId ==
+                                              widget.upcomingMatchModel.team2
+                                                  ?.teamId
+                                                  .toString()) {
+                                            team2PlayerCount++;
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                          }
+                                          wkList.add(player);
+                                          break;
+                                        case StringConstant.forRole:
+                                          if (player.teamId ==
+                                              widget.upcomingMatchModel.team1
+                                                  ?.teamId
+                                                  .toString()) {
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                            team1PlayerCount++;
+                                          } else if (player.teamId ==
+                                              widget.upcomingMatchModel.team2
+                                                  ?.teamId
+                                                  .toString()) {
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                            team2PlayerCount++;
+                                          }
+                                          allRounderList.add(player);
+                                          break;
+                                        case StringConstant.centerRole:
+                                          if (player.teamId ==
+                                              widget.upcomingMatchModel.team1
+                                                  ?.teamId
+                                                  .toString()) {
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                            team1PlayerCount++;
+                                          } else if (player.teamId ==
+                                              widget.upcomingMatchModel.team2
+                                                  ?.teamId
+                                                  .toString()) {
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                            team2PlayerCount++;
+                                          }
+                                          batsmanList.add(player);
+                                          break;
+                                        default:
+                                          if (player.teamId ==
+                                              widget.upcomingMatchModel.team1
+                                                  ?.teamId
+                                                  .toString()) {
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                            team1PlayerCount++;
+                                          } else if (player.teamId ==
+                                              widget.upcomingMatchModel.team2
+                                                  ?.teamId
+                                                  .toString()) {
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                            team2PlayerCount++;
+                                          }
+                                          allRounderList.add(player);
+                                        //print('Unknown role: ${player.role}');
+                                      }
+                                    } else if (initialTab == 3) {
+                                      switch (player.role) {
+                                        case StringConstant.oFRole1:
+                                        case StringConstant.oFRole2:
+                                        case StringConstant.oFRole3:
+                                        case StringConstant.oFRole4:
+                                          if (player.teamId ==
+                                              widget.upcomingMatchModel.team1
+                                                  ?.teamId
+                                                  .toString()) {
+                                            team1PlayerCount++;
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                          } else if (player.teamId ==
+                                              widget.upcomingMatchModel.team2
+                                                  ?.teamId
+                                                  .toString()) {
+                                            team2PlayerCount++;
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                          }
+                                          wkList.add(player);
+                                          break;
+                                        case StringConstant.pRole:
+                                          if (player.teamId ==
+                                              widget.upcomingMatchModel.team1
+                                                  ?.teamId
+                                                  .toString()) {
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                            team1PlayerCount++;
+                                          } else if (player.teamId ==
+                                              widget.upcomingMatchModel.team2
+                                                  ?.teamId
+                                                  .toString()) {
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                            team2PlayerCount++;
+                                          }
+                                          allRounderList.add(player);
+                                          break;
 
-                                          case StringConstant.iFRole1:
-                                          case StringConstant.iFRole2:
-                                          case StringConstant.iFRole3:
-                                          case StringConstant.iFRole4:
-                                            if (player.teamId ==
-                                                widget.upcomingMatchModel.team1
-                                                    ?.teamId
-                                                    .toString()) {
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                              team1PlayerCount++;
-                                            } else if (player.teamId ==
-                                                widget.upcomingMatchModel.team2
-                                                    ?.teamId
-                                                    .toString()) {
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                              team2PlayerCount++;
-                                            }
-                                            batsmanList.add(player);
-                                            break;
-                                          case StringConstant.cRole:
-                                            if (player.teamId ==
-                                                widget.upcomingMatchModel.team1
-                                                    ?.teamId
-                                                    .toString()) {
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                              team1PlayerCount++;
-                                            } else if (player.teamId ==
-                                                widget.upcomingMatchModel.team2
-                                                    ?.teamId
-                                                    .toString()) {
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                              team2PlayerCount++;
-                                            }
-                                            bowlingList.add(player);
-                                            break;
-                                          default:
-                                            if (player.teamId ==
-                                                widget.upcomingMatchModel.team1
-                                                    ?.teamId
-                                                    .toString()) {
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                              team1PlayerCount++;
-                                            } else if (player.teamId ==
-                                                widget.upcomingMatchModel.team2
-                                                    ?.teamId
-                                                    .toString()) {
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                              team2PlayerCount++;
-                                            }
-                                            batsmanList.add(player);
-                                          //print('Unknown role: ${player.role}');
-                                        }
-                                      } else if (initialTab == 4) {
-                                        switch (player.role) {
-                                          case StringConstant.defenderRole1:
-                                          case StringConstant.defenderRole2:
-                                          case StringConstant.defenderRole3:
-                                          case StringConstant.defenderRole4:
-                                          case StringConstant.defenderRole5:
-                                            if (player.teamId ==
-                                                widget.upcomingMatchModel.team1
-                                                    ?.teamId
-                                                    .toString()) {
-                                              team1PlayerCount++;
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                            } else if (player.teamId ==
-                                                widget.upcomingMatchModel.team2
-                                                    ?.teamId
-                                                    .toString()) {
-                                              team2PlayerCount++;
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                            }
-                                            wkList.add(player);
-                                            break;
-                                          case StringConstant.allRounderRole:
-                                            if (player.teamId ==
-                                                widget.upcomingMatchModel.team1
-                                                    ?.teamId
-                                                    .toString()) {
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                              team1PlayerCount++;
-                                            } else if (player.teamId ==
-                                                widget.upcomingMatchModel.team2
-                                                    ?.teamId
-                                                    .toString()) {
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                              team2PlayerCount++;
-                                            }
-                                            allRounderList.add(player);
-                                            break;
-                                          case StringConstant.riderRole:
-                                            if (player.teamId ==
-                                                widget.upcomingMatchModel.team1
-                                                    ?.teamId
-                                                    .toString()) {
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                              team1PlayerCount++;
-                                            } else if (player.teamId ==
-                                                widget.upcomingMatchModel.team2
-                                                    ?.teamId
-                                                    .toString()) {
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                              team2PlayerCount++;
-                                            }
-                                            batsmanList.add(player);
-                                            break;
-                                          default:
-                                            if (player.teamId ==
-                                                widget.upcomingMatchModel.team1
-                                                    ?.teamId
-                                                    .toString()) {
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                              team1PlayerCount++;
-                                            } else if (player.teamId ==
-                                                widget.upcomingMatchModel.team2
-                                                    ?.teamId
-                                                    .toString()) {
-                                              creditCount =
-                                                  creditCount - playerCredit;
-                                              team2PlayerCount++;
-                                            }
-                                            allRounderList.add(player);
-                                          //print('Unknown role: ${player.role}');
-                                        }
+                                        case StringConstant.iFRole1:
+                                        case StringConstant.iFRole2:
+                                        case StringConstant.iFRole3:
+                                        case StringConstant.iFRole4:
+                                          if (player.teamId ==
+                                              widget.upcomingMatchModel.team1
+                                                  ?.teamId
+                                                  .toString()) {
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                            team1PlayerCount++;
+                                          } else if (player.teamId ==
+                                              widget.upcomingMatchModel.team2
+                                                  ?.teamId
+                                                  .toString()) {
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                            team2PlayerCount++;
+                                          }
+                                          batsmanList.add(player);
+                                          break;
+                                        case StringConstant.cRole:
+                                          if (player.teamId ==
+                                              widget.upcomingMatchModel.team1
+                                                  ?.teamId
+                                                  .toString()) {
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                            team1PlayerCount++;
+                                          } else if (player.teamId ==
+                                              widget.upcomingMatchModel.team2
+                                                  ?.teamId
+                                                  .toString()) {
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                            team2PlayerCount++;
+                                          }
+                                          bowlingList.add(player);
+                                          break;
+                                        default:
+                                          if (player.teamId ==
+                                              widget.upcomingMatchModel.team1
+                                                  ?.teamId
+                                                  .toString()) {
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                            team1PlayerCount++;
+                                          } else if (player.teamId ==
+                                              widget.upcomingMatchModel.team2
+                                                  ?.teamId
+                                                  .toString()) {
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                            team2PlayerCount++;
+                                          }
+                                          batsmanList.add(player);
+                                        //print('Unknown role: ${player.role}');
+                                      }
+                                    } else if (initialTab == 4) {
+                                      switch (player.role) {
+                                        case StringConstant.defenderRole1:
+                                        case StringConstant.defenderRole2:
+                                        case StringConstant.defenderRole3:
+                                        case StringConstant.defenderRole4:
+                                        case StringConstant.defenderRole5:
+                                          if (player.teamId ==
+                                              widget.upcomingMatchModel.team1
+                                                  ?.teamId
+                                                  .toString()) {
+                                            team1PlayerCount++;
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                          } else if (player.teamId ==
+                                              widget.upcomingMatchModel.team2
+                                                  ?.teamId
+                                                  .toString()) {
+                                            team2PlayerCount++;
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                          }
+                                          wkList.add(player);
+                                          break;
+                                        case StringConstant.allRounderRole:
+                                          if (player.teamId ==
+                                              widget.upcomingMatchModel.team1
+                                                  ?.teamId
+                                                  .toString()) {
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                            team1PlayerCount++;
+                                          } else if (player.teamId ==
+                                              widget.upcomingMatchModel.team2
+                                                  ?.teamId
+                                                  .toString()) {
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                            team2PlayerCount++;
+                                          }
+                                          allRounderList.add(player);
+                                          break;
+                                        case StringConstant.riderRole:
+                                          if (player.teamId ==
+                                              widget.upcomingMatchModel.team1
+                                                  ?.teamId
+                                                  .toString()) {
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                            team1PlayerCount++;
+                                          } else if (player.teamId ==
+                                              widget.upcomingMatchModel.team2
+                                                  ?.teamId
+                                                  .toString()) {
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                            team2PlayerCount++;
+                                          }
+                                          batsmanList.add(player);
+                                          break;
+                                        default:
+                                          if (player.teamId ==
+                                              widget.upcomingMatchModel.team1
+                                                  ?.teamId
+                                                  .toString()) {
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                            team1PlayerCount++;
+                                          } else if (player.teamId ==
+                                              widget.upcomingMatchModel.team2
+                                                  ?.teamId
+                                                  .toString()) {
+                                            creditCount =
+                                                creditCount - playerCredit;
+                                            team2PlayerCount++;
+                                          }
+                                          allRounderList.add(player);
+                                        //print('Unknown role: ${player.role}');
                                       }
                                     }
+                                  }
 
-                                    return CustomMyJoinedTeamCard(
-                                      userName: teamModel
-                                              ?.data?[index].userTeamName ??
-                                          '',
-                                      team1Name: widget.upcomingMatchModel.team1
-                                              ?.teamSName ??
-                                          '',
-                                      team2Name: widget.upcomingMatchModel.team2
-                                              ?.teamSName ??
-                                          '',
-                                      contestId: '',
-                                      points: teamModel
-                                              ?.data?[index].totalPoints
-                                              .toString() ??
-                                          '0',
-                                      wkCount: '${wkList.length}',
-                                      batCount: '${batsmanList.length}',
-                                      arCount: '${allRounderList.length}',
-                                      bowlCount: '${bowlingList.length}',
-                                      captainName: teamModel?.data?[index]
-                                              .captain?.nickName ??
-                                          '',
-                                      captainImageURL: teamModel
-                                              ?.data?[index].captain?.image ??
-                                          ImagePathConstant.networkImage2,
-                                      viceCaptainName: teamModel?.data?[index]
-                                              .viceCaptain?.nickName ??
-                                          '',
-                                      viceCaptainImageUrl: teamModel
-                                              ?.data?[index]
-                                              .viceCaptain
-                                              ?.image ??
-                                          ImagePathConstant.networkImage2,
-                                      shareClick: () {
-                                        shareTeam(
-                                            userTeamName?.toUpperCase() ?? '',
-                                            "${widget.upcomingMatchModel.team1?.teamName ?? ''} VS  ${widget.upcomingMatchModel.team2?.teamName ?? ''}",
-                                            teamModel?.data?[index].sId ?? '');
-                                      },
-                                      editClick: () {
-                                        callNextScreen(
-                                            context, AppRoute.createTeamTabPage,
-                                            argument: {
-                                              'matchId': teamModel
-                                                  ?.data?[index].matchId,
-                                              'contestId': '',
-                                              'teamId':
-                                                  teamModel?.data?[index].sId,
-                                              'amount': 0,
-                                              'upcomingmatchModel':
-                                                  widget.upcomingMatchModel,
-                                              'mode': 'edit'
-                                            });
-                                      },
-                                      editVisible: (widget.from ==
-                                              StringConstant.upcoming)
-                                          ? true
-                                          : false,
-                                      team1Count: team1PlayerCount.toString(),
-                                      team2Count: team2PlayerCount.toString(),
-                                      onTap: () async {
-                                        showModalBottomSheet(
-                                          backgroundColor: transparent,
-                                          context: context,
-                                          isScrollControlled: true,
-                                          useSafeArea: true,
-                                          constraints: const BoxConstraints(
-                                              maxWidth: double.infinity),
-                                          builder: (BuildContext context) {
-                                            return CreateTeamBottomSheet(
-                                              team1SelectPlayerCount:
-                                                  team1PlayerCount.toString(),
-                                              team2SelectPlayerCount:
-                                                  team2PlayerCount.toString(),
-                                              creditCount:
-                                                  creditCount.toString(),
-                                              contestId: '',
-                                              playerList: teamModel
-                                                      ?.data?[index].players ??
-                                                  [],
-                                              upcomingMatchModel:
-                                                  widget.upcomingMatchModel,
-                                              userName: userTeamName ?? '',
-                                              wkList: wkList,
-                                              batterList: batsmanList,
-                                              bowlerList: bowlingList,
-                                              allRoundList: allRounderList,
-                                              captainId: teamModel?.data?[index]
-                                                      .captain?.playerId ??
-                                                  '',
-                                              viceCaptainId: teamModel
-                                                      ?.data?[index]
-                                                      .viceCaptain
-                                                      ?.playerId ??
-                                                  '',
-                                              showPoints: (widget.from ==
-                                                      StringConstant.upcoming)
-                                                  ? false
-                                                  : true,
-                                              teamId:
-                                                  teamModel?.data?[index].sId ??
+                                  return CustomMyJoinedTeamCard(
+                                    userName:
+                                        teamModel?.data?[index].userTeamName ??
+                                            '',
+                                    team1Name: widget.upcomingMatchModel.team1
+                                            ?.teamSName ??
+                                        '',
+                                    team2Name: widget.upcomingMatchModel.team2
+                                            ?.teamSName ??
+                                        '',
+                                    contestId: '',
+                                    points: teamModel?.data?[index].totalPoints
+                                            .toString() ??
+                                        '0',
+                                    wkCount: '${wkList.length}',
+                                    batCount: '${batsmanList.length}',
+                                    arCount: '${allRounderList.length}',
+                                    bowlCount: '${bowlingList.length}',
+                                    captainName: teamModel
+                                            ?.data?[index].captain?.nickName ??
+                                        '',
+                                    captainImageURL: teamModel
+                                            ?.data?[index].captain?.image ??
+                                        ImagePathConstant.networkImage2,
+                                    viceCaptainName: teamModel?.data?[index]
+                                            .viceCaptain?.nickName ??
+                                        '',
+                                    viceCaptainImageUrl: teamModel
+                                            ?.data?[index].viceCaptain?.image ??
+                                        ImagePathConstant.networkImage2,
+                                    shareClick: () {
+                                      shareTeam(
+                                          userTeamName?.toUpperCase() ?? '',
+                                          "${widget.upcomingMatchModel.team1?.teamName ?? ''} VS  ${widget.upcomingMatchModel.team2?.teamName ?? ''}",
+                                          teamModel?.data?[index].sId ?? '');
+                                    },
+                                    editClick: () {
+                                      callNextScreen(
+                                          context, AppRoute.createTeamTabPage,
+                                          argument: {
+                                            'matchId':
+                                                teamModel?.data?[index].matchId,
+                                            'contestId': '',
+                                            'teamId':
+                                                teamModel?.data?[index].sId,
+                                            'amount': 0,
+                                            'upcomingmatchModel':
+                                                widget.upcomingMatchModel,
+                                            'mode': 'edit'
+                                          });
+                                    },
+                                    editVisible:
+                                        (widget.from == StringConstant.upcoming)
+                                            ? true
+                                            : false,
+                                    team1Count: team1PlayerCount.toString(),
+                                    team2Count: team2PlayerCount.toString(),
+                                    onTap: () async {
+                                      showModalBottomSheet(
+                                        backgroundColor: transparent,
+                                        context: context,
+                                        isScrollControlled: true,
+                                        useSafeArea: true,
+                                        constraints: const BoxConstraints(
+                                            maxWidth: double.infinity),
+                                        builder: (BuildContext context) {
+                                          return CreateTeamBottomSheet(
+                                            team1SelectPlayerCount:
+                                                team1PlayerCount.toString(),
+                                            team2SelectPlayerCount:
+                                                team2PlayerCount.toString(),
+                                            creditCount: creditCount.toString(),
+                                            contestId: '',
+                                            playerList: teamModel
+                                                    ?.data?[index].players ??
+                                                [],
+                                            upcomingMatchModel:
+                                                widget.upcomingMatchModel,
+                                            userName: userTeamName ?? '',
+                                            wkList: wkList,
+                                            batterList: batsmanList,
+                                            bowlerList: bowlingList,
+                                            allRoundList: allRounderList,
+                                            captainId: teamModel?.data?[index]
+                                                    .captain?.playerId ??
+                                                '',
+                                            viceCaptainId: teamModel
+                                                    ?.data?[index]
+                                                    .viceCaptain
+                                                    ?.playerId ??
+                                                '',
+                                            showPoints: (widget.from ==
+                                                    StringConstant.upcoming)
+                                                ? false
+                                                : true,
+                                            teamId:
+                                                teamModel?.data?[index].sId ??
+                                                    '',
+                                            backupPlayer: teamModel
+                                                    ?.data?[index].backups ??
+                                                [],
+                                            teamName: teamModel?.data?[index]
+                                                    .userTeamName ??
+                                                '',
+                                            totalPoints: teamModel
+                                                    ?.data?[index].totalPoints
+                                                    .toString() ??
+                                                '0',
+                                            editTap: () {
+                                              pop(context);
+                                              callNextScreen(context,
+                                                  AppRoute.createTeamTabPage,
+                                                  argument: {
+                                                    'matchId': teamModel
+                                                        ?.data?[index].matchId,
+                                                    'contestId': '',
+                                                    'teamId': teamModel
+                                                        ?.data?[index].sId,
+                                                    'amount': 0,
+                                                    'upcomingmatchModel': widget
+                                                        .upcomingMatchModel,
+                                                    'mode': 'edit'
+                                                  });
+                                            },
+                                            sportTab: initialTab,
+                                            shareTap: () {
+                                              shareTeam(
+                                                  userTeamName?.toUpperCase() ??
                                                       '',
-                                              backupPlayer: teamModel
-                                                      ?.data?[index].backups ??
-                                                  [],
-                                              teamName: teamModel?.data?[index]
-                                                      .userTeamName ??
-                                                  '',
-                                              totalPoints: teamModel
-                                                      ?.data?[index].totalPoints
-                                                      .toString() ??
-                                                  '0',
-                                              editTap: () {
-                                                pop(context);
-                                                callNextScreen(context,
-                                                    AppRoute.createTeamTabPage,
-                                                    argument: {
-                                                      'matchId': teamModel
-                                                          ?.data?[index]
-                                                          .matchId,
-                                                      'contestId': '',
-                                                      'teamId': teamModel
-                                                          ?.data?[index].sId,
-                                                      'amount': 0,
-                                                      'upcomingmatchModel': widget
-                                                          .upcomingMatchModel,
-                                                      'mode': 'edit'
-                                                    });
-                                              },
-                                              sportTab: initialTab,
-                                              shareTap: () {
-                                                shareTeam(
-                                                    userTeamName
-                                                            ?.toUpperCase() ??
-                                                        '',
-                                                    "${widget.upcomingMatchModel.team1?.teamName ?? ''} VS  ${widget.upcomingMatchModel.team2?.teamName ?? ''}",
-                                                    teamModel?.data?[index]
-                                                            .sId ??
-                                                        '');
-                                              },
-                                            );
-                                          },
-                                        );
-                                      },
-                                      teamId: teamModel?.data?[index].sId ?? '',
-                                      captainId: teamModel?.data?[index].captain
-                                              ?.playerId ??
-                                          '',
-                                      viceCaptainId: teamModel?.data?[index]
-                                              .viceCaptain?.playerId ??
-                                          '',
-                                      backupTap: () {
-                                        callNextScreen(
-                                            context, AppRoute.addBackup,
-                                            argument: {
-                                              'upcomingMatchData':
-                                                  widget.upcomingMatchModel,
-                                              'teamId':
+                                                  "${widget.upcomingMatchModel.team1?.teamName ?? ''} VS  ${widget.upcomingMatchModel.team2?.teamName ?? ''}",
                                                   teamModel?.data?[index].sId ??
-                                                      ''
-                                            });
-                                      },
-                                    );
-                                  }),
-                                ),
+                                                      '');
+                                            },
+                                          );
+                                        },
+                                      );
+                                    },
+                                    teamId: teamModel?.data?[index].sId ?? '',
+                                    captainId: teamModel
+                                            ?.data?[index].captain?.playerId ??
+                                        '',
+                                    viceCaptainId: teamModel?.data?[index]
+                                            .viceCaptain?.playerId ??
+                                        '',
+                                    backupTap: () {
+                                      callNextScreen(
+                                          context, AppRoute.addBackup,
+                                          argument: {
+                                            'upcomingMatchData':
+                                                widget.upcomingMatchModel,
+                                            'teamId':
+                                                teamModel?.data?[index].sId ??
+                                                    ''
+                                          });
+                                    },
+                                  );
+                                },
                               ),
                             ),
                             if (widget.from == StringConstant.upcoming)
